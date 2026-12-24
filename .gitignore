@@ -1,0 +1,44 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local configuration
+*.local.php
+config.local.php
+
+# IDE and editor files
+.vscode/
+.idea/
+*.suo
+*.swp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+error_log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Dependencies
+vendor/
+node_modules/
+
+# Database backups
+backups/
+*.sql.gz
+*.dump
+
+# Archives
+*.zip
+*.rar
+*.7z
