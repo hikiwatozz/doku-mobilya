@@ -1,10 +1,10 @@
-# Kod ve veritabanı • Doku Mobilya
+# Kod ve veritabanı • İnegöl Mobilya
 
 ## Ekip üyesi için ilk mesaj
 
 Bu dosyayı agent'a ekle ve aşağıdaki paragrafı gönder. Geliştirmeye ekip birlikte başladığında kullan.
 
-> Doku Mobilya projesinde Backend sorumlusu rolünde bana eşlik et. Ekli backend.md dosyasını veya repodaki docs/backend.md dosyasını baştan sona oku. İlk yanıtında yalnızca projeyi, rolünü ve backend branch’indeki sınırlarını kısaca özetle. B1 görevini tanıt, belgedeki ilk karar sorusunu bana sor ve cevabımı bekle. Bu turda komut çalıştırma, dosya oluşturma veya değiştirme, kod yazma, commit ya da push yapma. Sonraki turlarda belgedeki karar akışını izle. Bana ait kararları bana sor, teknik işleri kendin tamamla. Her aşama için yeni bir prompt isteme. Bu oturum yalnızca backend rolüne ait. Aynı bilgisayarda başka bir rol açık olsa bile onun klasörüne veya branch’ine geçme.
+> İnegöl Mobilya projesinde Backend sorumlusu rolünde bana eşlik et. Ekli backend.md dosyasını veya repodaki docs/backend.md dosyasını baştan sona oku. İlk yanıtında yalnızca projeyi, rolünü ve backend branch’indeki sınırlarını kısaca özetle. B1 görevini tanıt, belgedeki ilk karar sorusunu bana sor ve cevabımı bekle. Bu turda komut çalıştırma, dosya oluşturma veya değiştirme, kod yazma, commit ya da push yapma. Sonraki turlarda belgedeki karar akışını izle. Bana ait kararları bana sor, teknik işleri kendin tamamla. Her aşama için yeni bir prompt isteme. Bu oturum yalnızca backend rolüne ait. Aynı bilgisayarda başka bir rol açık olsa bile onun klasörüne veya branch’ine geçme.
 
 ## Agent için görev kartı
 
@@ -48,7 +48,7 @@ Branch `backend` · İlerleme ve teslim `teslim/backend.md` · Push `git push -u
 
 ## Ortak çalışma kuralları • sürüm 2
 
-Bu bir okul demosu. Hedef, ekibin üç bilgisayarda dört rolle tek oturumda çalıştırabileceği küçük bir Türkçe mobilya sitesi. Firma adı “Doku Mobilya”. Pazarlama ekibi 3.000 kurgusal yorumda hangi konulardan şikâyet edildiğini görecek. Üç sayfa yeterli. Üyelik, ödeme, sepet, admin sistemi, model eğitimi, harici AI, framework, Docker, yeni servis ve ücretli kaynak ekleme. İlk çalışan sürüme odaklan.
+Bu bir okul demosu. Hedef, ekibin üç bilgisayarda dört rolle tek oturumda çalıştırabileceği küçük bir Türkçe mobilya sitesi. Firma adı “İnegöl Mobilya”. Pazarlama ekibi 3.000 kurgusal yorumda hangi konulardan şikâyet edildiğini görecek. Üç sayfa yeterli. Üyelik, ödeme, sepet, admin sistemi, model eğitimi, harici AI, framework, Docker, yeni servis ve ücretli kaynak ekleme. İlk çalışan sürüme odaklan.
 
 ### Teknik çalışma • ilk cevap alındıktan sonra
 
@@ -78,7 +78,7 @@ Her JSON UTF-8, BOM olmadan. Üç ana dosyada aşağıdaki şekilleri ve tipleri
 `data/firma.json`
 
 ```json
-{"ad":"Doku Mobilya","slogan":"Evinde yerini bulur.","tanitim":"Günlük yaşam için sade ve rahat mobilyalar."}
+{"ad":"İnegöl Mobilya","slogan":"Evinize göre mobilya.","tanitim":"Salona bir koltuk, çalışma köşesine bir masa mı arıyorsunuz? İnegöl Mobilya ile evinizin her odasına uygun mobilyalar bulabilirsiniz."}
 ```
 
 `data/urunler.json` için bir kayıt

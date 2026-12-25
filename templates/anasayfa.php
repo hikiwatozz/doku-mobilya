@@ -3,7 +3,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/parcalar/yardimci.php';
 $firma = $vm['firma'] ?? [];
 $markaAdi = $firma['ad'] ?? '';
-$sayfaBasligi = $markaAdi;
 $aktifSayfa = 'index.php';
 require __DIR__ . '/parcalar/baslik.php';
 ?>

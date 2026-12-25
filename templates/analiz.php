@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/parcalar/yardimci.php';
-$sayfaBasligi = 'Analiz · Mobilya yorumları';
 $aktifSayfa = 'analiz.php';
 $toplam = (int) ($vm['toplam'] ?? 0);
 $duyguAdetleri = $vm['duygular'] ?? [];

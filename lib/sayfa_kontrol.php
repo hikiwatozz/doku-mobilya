@@ -136,6 +136,10 @@ function sablonuYukle(string $sablonYolu, array $vm): void
         );
     }
 
+    if (!isset($vm['firma'])) {
+        $vm['firma'] = firmaVerisiniDogrula(jsonDosyasiOku(dirname(__DIR__) . '/data/firma.json'));
+    }
+
     (static function (string $__yol, array $vm): void {
         require $__yol;
     })($sablonYolu, $vm);
