@@ -47,3 +47,12 @@
 - Verilerin tamamı sentetiktir. Gerçek müşteri verisi kullanılmadı.
 - Analiz motoru ve diğer modüllerle entegrasyon testi çalıştırılmadı. Elle etiketli 24 örnek daha sonra motorla karşılaştırılabilir.
 - Node.js ile bağımsız üretim ve doğrulama çalışır. Üretici yeniden çalıştırılırsa dört JSON dosyasını yeniden yazar.
+
+## Backend ürün adı düzeltmesi
+- ID 4 adı Çift Kişilik Yatak Çerçevesi olarak güncellendi. Ürün ID'leri, fiyatlar ve açıklamalar korundu.
+- Aynı ad tests/icerik/uret.cjs ürün kaynağında düzeltildi.
+- tests/icerik/dogrula.cjs içine ID 1 için koltuk, ID 4 için yatak, ID 7 için yemek masası ve ID 10 için çalışma masası ad kontrolleri eklendi. Türkçe küçük harf dönüşümü kullanılıyor.
+- GEÇTİ. node --check tests/icerik/uret.cjs ve node --check tests/icerik/dogrula.cjs
+- GEÇTİ. node tests/icerik/dogrula.cjs. 12 ürün ve 3000 yorum doğrulandı.
+- data/yorumlar.json SHA256 değeri değişiklik öncesiyle aynı kaldı. Yorumlar yeniden üretilmedi.
+- Bu düzeltme için kullanıcı gönderimi onayladı. Uzak commit kimliği gönderimden sonra doğrulanacak.

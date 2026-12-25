@@ -22,12 +22,22 @@ assert.equal(firma.ad, 'İnegöl Mobilya');
 assert(firma.slogan && firma.tanitim);
 assert.equal(urunler.length, 12);
 const categories = ['Oturma Odası', 'Yatak Odası', 'Yemek Odası', 'Çalışma Odası'];
+const requiredNames = new Map([
+  [1, 'koltuk'],
+  [4, 'yatak'],
+  [7, 'yemek masası'],
+  [10, 'çalışma masası'],
+]);
 urunler.forEach((p, i) => {
   keys(p, ['id', 'ad', 'kategori', 'fiyat', 'aciklama']);
   assert.equal(p.id, i + 1);
   assert.equal(p.kategori, categories[Math.floor(i / 3)]);
   assert(Number.isSafeInteger(p.fiyat) && p.fiyat > 0);
   assert(p.ad && p.aciklama);
+  if (requiredNames.has(p.id)) {
+    const required = requiredNames.get(p.id);
+    assert(p.ad.toLocaleLowerCase('tr-TR').includes(required), p.id + ' numaralı ürün adı "' + required + '" içermeli');
+  }
 });
 assert.equal(yorumlar.length, 3000);
 const seen = new Set();

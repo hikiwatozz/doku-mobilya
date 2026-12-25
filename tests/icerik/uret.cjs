@@ -23,7 +23,7 @@ const products = [
   ['L Koltuk', 32990, 'Geniş oturumu ve çıkarılabilir sırt minderleri var. Köşe kısmında uzanmak için de yer kalıyor.'],
   ['Üçlü Kanepe', 24990, 'Üç kişilik oturumuyla salon için bir seçenek. İnce kolçakları ve yüksek ayakları var.'],
   ['Berjer', 10990, 'Yüksek sırtlığı ve geniş oturumu olan tek kişilik koltuk. Okuma köşelerine de sığıyor.'],
-  ['Çift Kişilik Karyola', 14990, '160 × 200 cm yatak için karyola çerçevesi. Başlığı ve çıtalı tabanı pakete dahil, yatak ayrı satılır.'],
+  ['Çift Kişilik Yatak Çerçevesi', 14990, '160 × 200 cm yatak için karyola çerçevesi. Başlığı ve çıtalı tabanı pakete dahil, yatak ayrı satılır.'],
   ['Sürgülü Gardırop', 22990, 'İki sürgülü kapısı, askı bölümü ve rafları var. Kapakları açarken önde ekstra alan gerektirmiyor.'],
   ['Şifonyer', 8990, 'Dört çekmeceli şifonyerin üst yüzeyi günlük eşyalar için de kullanılabilir. Duvara sabitleme aparatı dahildir.'],
   ['Açılır Yemek Masası', 8990, 'Dört kişilik masa, ortasındaki ek tabla açıldığında altı kişiye kadar yer sağlar.'],
