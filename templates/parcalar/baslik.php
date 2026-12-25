@@ -1,3 +1,11 @@
+<?php
+$markaAdi = $vm['firma']['ad'] ?? '';
+$sayfaBasligi = match ($aktifSayfa) {
+    'yorumlar.php' => 'Yorumlar | ' . $markaAdi,
+    'analiz.php' => 'Analiz | ' . $markaAdi,
+    default => $markaAdi,
+};
+?>
 <!doctype html>
 <html lang="tr">
 <head>

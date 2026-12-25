@@ -66,6 +66,10 @@ try {
       assert.ok(state.width <= width && state.width >= width - 20, path);
       assert.ok(state.scroll <= state.width, `${width}px ${path}: yatay taşma ${state.scroll}`);
       assert.notEqual(state.css, 'normal', 'CSS yüklenmedi');
+      const expectedTitle = path.startsWith('/yorumlar.php') ? 'Yorumlar | İnegöl Mobilya'
+        : path.startsWith('/analiz.php') ? 'Analiz | İnegöl Mobilya' : 'İnegöl Mobilya';
+      assert.equal(state.title, expectedTitle, path);
+      assert.ok(await evaluate(`document.querySelector('.site-header .brand span:last-child').textContent.trim() === 'İnegöl Mobilya'`), 'Üst menü marka adı uyuşmuyor');
       if (path === '/index.php') {
         assert.equal(state.cards, 12);
         assert.equal(state.reviews, 5);

@@ -4,6 +4,7 @@ declare(strict_types=1);
 // php -S 127.0.0.1:8088 -t . tests/tasarim/sunucu.php
 require_once __DIR__ . '/ornek.php';
 $kok = dirname(__DIR__, 2);
+$firma = json_decode(file_get_contents($kok . '/data/firma.json'), true, 512, JSON_THROW_ON_ERROR);
 $yol = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 if (preg_match('~^/assets/(css/style\.css|images/(koltuk|yatak|yemek-masasi|calisma-masasi)\.svg)$~D', $yol) && is_file($kok . $yol)) {
     return false;
@@ -26,7 +27,7 @@ if ($yol === '/yorum_ekle.php') {
     exit;
 }
 if ($yol === '/' || $yol === '/index.php') {
-    $vm = ['firma' => ['ad' => 'Doku Mobilya', 'slogan' => 'Evinde yerini bulur.', 'tanitim' => 'Günlük yaşam için sade ve rahat mobilyalar.'],
+    $vm = ['firma' => $firma,
         'urunler' => dokuOrnekUrunler(), 'yorumlar' => array_slice($yorumlar, 0, 5), 'csrf' => 'yalniz-onizleme',
         'mesaj' => isset($_GET['gonderim']) ? 'Önizlemede yorum kaydedilmez.' : ''];
     require $kok . '/templates/anasayfa.php';
@@ -42,6 +43,7 @@ if ($yol === '/' || $yol === '/index.php') {
     $toplamSayfa = max(1, (int) ceil($toplam / 20));
     $sayfa = max(1, min($toplamSayfa, (int) ($_GET['sayfa'] ?? 1)));
     $vm = ['yorumlar' => array_slice($sonuc, ($sayfa - 1) * 20, 20), 'filtre' => $filtre, 'sayfa' => $sayfa, 'toplam_sayfa' => $toplamSayfa, 'toplam' => $toplam];
+    $vm['firma'] = $firma;
     require $kok . '/templates/yorumlar.php';
 } else {
     $duygular = array_fill_keys(['olumlu', 'olumsuz', 'notr', 'karisik'], 0);
@@ -51,5 +53,6 @@ if ($yol === '/' || $yol === '/index.php') {
         foreach ($satir['sikayetler'] as $konu) { $sikayetler[$konu]++; }
     }
     $vm = ['toplam' => count($yorumlar), 'duygular' => $duygular, 'sikayetler' => $sikayetler];
+    $vm['firma'] = $firma;
     require $kok . '/templates/analiz.php';
 }

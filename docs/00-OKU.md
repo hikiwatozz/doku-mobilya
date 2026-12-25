@@ -1,4 +1,4 @@
-# Doku Mobilya • 3 bilgisayar, 4 rol
+# İnegöl Mobilya • 3 bilgisayar, 4 rol
 
 Bu paket yalnızca plan ve agent talimatları içerir. Her rolün tek Markdown dosyası kendi başına yeterlidir. Kişi adlarını değiştirmen gerekmez. Herkesin farklı GitHub hesabı ve kendi agent'ı olabilir.
 

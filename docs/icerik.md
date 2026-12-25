@@ -1,10 +1,10 @@
-# İçerik ve yorumlar • Doku Mobilya
+# İçerik ve yorumlar • İnegöl Mobilya
 
 ## Ekip üyesi için ilk mesaj
 
 Bu dosyayı agent'a ekle ve aşağıdaki paragrafı gönder. Geliştirmeye ekip birlikte başladığında kullan.
 
-> Doku Mobilya projesinde İçerik sorumlusu rolünde bana eşlik et. Ekli icerik.md dosyasını veya repodaki docs/icerik.md dosyasını baştan sona oku. İlk yanıtında yalnızca projeyi, rolünü ve icerik branch’indeki sınırlarını kısaca özetle. İ1 görevini tanıt, belgedeki ilk karar sorusunu bana sor ve cevabımı bekle. Bu turda komut çalıştırma, dosya oluşturma veya değiştirme, kod yazma, commit ya da push yapma. Sonraki turlarda belgedeki karar akışını izle. Bana ait kararları bana sor, teknik işleri kendin tamamla. Her aşama için yeni bir prompt isteme. Bu oturum yalnızca icerik rolüne ait. Aynı bilgisayarda başka bir rol açık olsa bile onun klasörüne veya branch’ine geçme.
+> İnegöl Mobilya projesinde İçerik sorumlusu rolünde bana eşlik et. Ekli icerik.md dosyasını veya repodaki docs/icerik.md dosyasını baştan sona oku. İlk yanıtında yalnızca projeyi, rolünü ve icerik branch’indeki sınırlarını kısaca özetle. İ1 görevini tanıt, belgedeki ilk karar sorusunu bana sor ve cevabımı bekle. Bu turda komut çalıştırma, dosya oluşturma veya değiştirme, kod yazma, commit ya da push yapma. Sonraki turlarda belgedeki karar akışını izle. Bana ait kararları bana sor, teknik işleri kendin tamamla. Her aşama için yeni bir prompt isteme. Bu oturum yalnızca icerik rolüne ait. Aynı bilgisayarda başka bir rol açık olsa bile onun klasörüne veya branch’ine geçme.
 
 ## Agent için görev kartı
 
@@ -18,7 +18,7 @@ Branch `icerik` · İlerleme ve teslim `teslim/icerik.md` · Push `git push -u o
 
 **İlk soru**
 
-> Önce markanın konuşma dilini ve ürünlerin fiyat seviyesini belirleyelim. Doku Mobilya kime hitap etsin, nasıl konuşsun? Aklında bir ürün adı veya fiyat aralığı var mı?
+> Önce markanın konuşma dilini ve ürünlerin fiyat seviyesini belirleyelim. İnegöl Mobilya kime hitap etsin, nasıl konuşsun? Aklında bir ürün adı veya fiyat aralığı var mı?
 
 1. **Marka sesi.** Hedef kitleyi, anlatım tarzını, ürün adlandırma ve fiyat yaklaşımını üyeden al. Ürün grupları ve toplam sayıları ortaktır. Renk seçimi tasarımcıya aittir.
 2. **Örnek onayı.** İ1 için bir slogan, kısa tanıtım, iki örnek ürün ve altı örnek yorum getir. Yorumlarda doğal konuşma, argo, kısa yazım, nötr ve karışık duygu örnekleri bulunsun. “Bu dil doğal mı? Argo yoğunluğu ve yorum uzunluklarını nasıl ayarlayalım?” diye sor. Örnekler kabul edilmeden toplu üretime geçme. Revizyon istenirse yeni örnekleri göster.
@@ -37,7 +37,7 @@ Branch `icerik` · İlerleme ve teslim `teslim/icerik.md` · Push `git push -u o
 
 **Yazma alanın** `data/firma.json`, `data/urunler.json`, `data/yorumlar.json`, `data/test_yorumlari.json`, `tests/icerik/`, `teslim/icerik.md`.
 
-- [ ] İ1. Doku Mobilya için özgün tek slogan ve kısa tanıtım yaz. Sözleşmedeki sıra ve sayıyla 12 farklı ürün hazırla. Her ürünün gerçekçi kurgusal fiyatı ve ürüne özel açıklaması olsun. Para birimi TL. Gerçek kişilere ait veri, telefon, adres kullanma.
+- [ ] İ1. İnegöl Mobilya için özgün tek slogan ve kısa tanıtım yaz. Sözleşmedeki sıra ve sayıyla 12 farklı ürün hazırla. Her ürünün gerçekçi kurgusal fiyatı ve ürüne özel açıklaması olsun. Para birimi TL. Gerçek kişilere ait veri, telefon, adres kullanma.
 - [ ] İ2. Elde tek tek 3.000 satır yazmaya çalışma. Mevcut ortamda çalışan basit bir üretici yaz ve tests/icerik/ içinde sakla. Sabit rastgelelik tohumu veya deterministik sıra kullan. Her ürün için 250 yorum üret. Kurgusal isimler ve ürünle uyumlu ifadeler seç. Örneğin çalışma masası yorumunda koltuk minderi geçmesin.
 - [ ] İ3. Ürün başına taslak hedef 100 olumlu, 75 olumsuz, 50 karışık, 25 nötr. Bunlar üretim çeşitliliği hedefleri, analiz motorunun sonucu değil. Çoklu kargo + montaj, diğer konular, kısa ve uzun yorumlar, Türkçe karakter eksikleri, argo, emoji ve yazım hataları olsun. Aynı cümlenin sonuna sayı, isim veya rastgele noktalama ekleyerek çeşitlilik yaratma. Gerekirse bağımsız cümle havuzlarını büyüt.
 - [ ] İ4. Asıl yorum dosyasında analiz etiketleri bulunmasın. Ayrı test_yorumlari.json dosyasında 24 yeni örneği elle değerlendir. Biçim aşağıdaki gibi. Her duygudan 6 yorum, en az 6 çift konulu ve 6 günlük dil örneği olsun. Bu dosyayı 3.000 yoruma ekleme.
@@ -53,7 +53,7 @@ Branch `icerik` · İlerleme ve teslim `teslim/icerik.md` · Push `git push -u o
 
 ## Ortak çalışma kuralları • sürüm 2
 
-Bu bir okul demosu. Hedef, ekibin üç bilgisayarda dört rolle tek oturumda çalıştırabileceği küçük bir Türkçe mobilya sitesi. Firma adı “Doku Mobilya”. Pazarlama ekibi 3.000 kurgusal yorumda hangi konulardan şikâyet edildiğini görecek. Üç sayfa yeterli. Üyelik, ödeme, sepet, admin sistemi, model eğitimi, harici AI, framework, Docker, yeni servis ve ücretli kaynak ekleme. İlk çalışan sürüme odaklan.
+Bu bir okul demosu. Hedef, ekibin üç bilgisayarda dört rolle tek oturumda çalıştırabileceği küçük bir Türkçe mobilya sitesi. Firma adı “İnegöl Mobilya”. Pazarlama ekibi 3.000 kurgusal yorumda hangi konulardan şikâyet edildiğini görecek. Üç sayfa yeterli. Üyelik, ödeme, sepet, admin sistemi, model eğitimi, harici AI, framework, Docker, yeni servis ve ücretli kaynak ekleme. İlk çalışan sürüme odaklan.
 
 ### Teknik çalışma • ilk cevap alındıktan sonra
 
@@ -83,7 +83,7 @@ Her JSON UTF-8, BOM olmadan. Üç ana dosyada aşağıdaki şekilleri ve tipleri
 `data/firma.json`
 
 ```json
-{"ad":"Doku Mobilya","slogan":"Evinde yerini bulur.","tanitim":"Günlük yaşam için sade ve rahat mobilyalar."}
+{"ad":"İnegöl Mobilya","slogan":"Evinize göre mobilya.","tanitim":"Salona bir koltuk, çalışma köşesine bir masa mı arıyorsunuz? İnegöl Mobilya ile evinizin her odasına uygun mobilyalar bulabilirsiniz."}
 ```
 
 `data/urunler.json` için bir kayıt

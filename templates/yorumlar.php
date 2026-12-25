@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/parcalar/yardimci.php';
-$sayfaBasligi = 'Yorumlar · Mobilya yorumları';
 $aktifSayfa = 'yorumlar.php';
 $filtre = $vm['filtre'] ?? [];
 $sayfa = max(1, (int) ($vm['sayfa'] ?? 1));

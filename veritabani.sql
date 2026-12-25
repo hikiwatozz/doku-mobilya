@@ -1,4 +1,4 @@
--- Doku Mobilya • Veritabanı şeması (B1)
+-- İnegöl Mobilya • Veritabanı şeması (B1)
 -- Hedef: Yeni ve boş yerel MySQL 8.0+ / MariaDB 10.2+ veritabanı.
 -- Bu dosya mevcut tabloları silmez (DROP TABLE içermez) ve veritabanı adı dayatmaz.
 
