@@ -40,8 +40,17 @@
   - Teslimat şikâyeti (`geç geldi`, `gelmedi` vb.) önceki tekil konu `kargo` veya `montaj` olduğunda `ama` sonrasında da konuyu devralır (`Kargocu kaba değil ama çok geç geldi` → `sikayetler: ["kargo"]`).
   - Ek mobilya ve hizmet ifadeleri (`paketlenmiş`, `kargoya bile verilmedi`, `kokuyor`, `kimyasal kokusu`, `dikişleri atmış`, `tüyleniyor`, `ölçüleri uymadı`, `kalitesi sıfır`, `anlaşılmıyor`, `imkansız`, `kırıldı`, `ince`, `gıcırdama`, `yatmadı`, `uğraştırdı`, `değmiyor`, `yüksekti`, `önermiyorum`, `almayın`).
 
+- **Entegrasyon iyileştirme turu (24 bağımsız test + 3.000 yorum):**
+  - Türkçe hal ekleri genişletildi (`-da/-de`, `-dan/-den`, `-ın/-in`, `-lar/-ler` + hal ekleri; ayrıca kısa `<5` karakter köklerin sık çekimleri `kategoriler.json` içine eklendi).
+  - `"müşteri hiz."` kısaltması cümle ayracı `.` bölünmesinden önce `"müşteri hizmetleri"` olarak normalize edildi.
+  - Yüklem/sıfat sonrası karşıtlık bildiren `de/da` (`geldi de`, `güzel de` vb.) ayraç (`##BAGLAC##`) olarak işlendi.
+  - Kusur yokluğu olumsuzlaması `çıkmadı / gelmedi / gelmiyor / olmadı / kalmadı` fiillerini ve `ses / boşluk` isimlerini kapsayacak şekilde genişletildi (`eksik parça çıkmadı` → olumlu).
+  - `musteri_hizmetleri` (`cevap yok`, `dönüş yok`, `tık yok`, `bilgi alamadım`) ve `montaj` (`boşa gitti`, `gelmediler`) için virgül sonrası konu devralma eklendi.
+  - `sallanıyor` `konfor` kategorisinden çıkarılıp yalnız `kalite` içinde tutuldu (`Masa sallanıyor` yalnız `kalite`; `Sandalye sallanıyor ve gıcırdıyor` `gıcırdıyor` üzerinden `["kalite","konfor"]`).
+  - Genel mobilya/teslimat/konfor ifadeleri (`sarktı`, `uzadı`, `yüksek geldi`, `hiç olmadı`, `ağrıdı`, `sırtım`, `belimi`, `destekliyor`, `temiz iş`, `takılıyor`, `sürtüyor`, `paketleme` vb.) sözlüklere eklendi.
+
 ## Bekleyen soru
-- Commit ve push onayı: Kullanıcı inceledikten sonra değişikliklerin `analiz` branch'ine commit edilip `origin analiz` adresine gönderilmesini onaylayacak.
+- Commit ve push onayı: İyileştirme sonrası değişikliklerin `analiz` branch'ine commit edilip `origin analiz` adresine gönderilmesini onaylayacak.
 
 ## Tamamlananlar
 - [x] A1. `motor/duygu_analizi.php` içinde tek giriş noktası `yorumAnalizEt(string $yorum): array` saf PHP + `mbstring` ile geliştirildi. Sözlükler `__DIR__` üzerinden yüklenir, aynı istek içinde `static` önbellekte tutulur, bozuk/eksik sözlük durumunda istisna fırlatılır (hata gizlenmez), yorum analizinde dosya yazımı ve veritabanı kullanımı yoktur. Yüklendiğinde çıktı vermez.
@@ -71,12 +80,19 @@
 - **Otomatik test sonucu:** `Toplam kontrol: 90 | Geçen: 90 | Kalan: 0` (`SONUÇ: GEÇTİ`, çıkış kodu `0`)
 - **Önceki oturum QA notu:** Önceki bilgisayarda yürütülen ek QA turlarından (1. stres `25/25`, 2. stres `22/22`, 3. derin QA `40/40`, 4. fuzz QA `38/38`) türetilen regresyon vakaları `tests/analiz/test_duygu_analizi.php` içine kalıcı olarak eklenmiştir (bu oturumda ayrıca ayrı QA dosyaları bulunmadığından yalnız repodaki 90 kontrollük ana test paketi çalıştırıldı).
 - **Kontrol kapsamı:** Tüm satırlarda `duygu`, `kategoriler`, `sikayetler` küme eşitliği, tekrarsızlık, `sikayetler ⊆ kategoriler`, yalnızca izinli anahtar ve sabit değerler, yükleme anında boş çıktı ve bozuk JSON için istisna fırlatma.
-- **3.000 çağrı süre ölçümü:** `2051.46 ms` (çağrı başı `0.6838 ms`)
+- **3.000 çağrı süre ölçümü:** `4677.88 ms` (çağrı başı `1.5593 ms`)
 - **Örnek fonksiyon çıktısı (`Koltuk kaliteli ama kargo geç geldi`):**
   ```json
   {"duygu":"karisik","kategoriler":["kalite","kargo"],"sikayetler":["kargo"]}
   ```
-- **Test verisi kaynağı:** Kendi bağımsız örnek ve zorunlu test vakalarıyla test edildi (`data/yorumlar.json` / içerikçi teslimi henüz bu branch'te yok; beklenmesine gerek yok).
+- **Entegrasyon doğrulaması (salt okunur `origin/icerik` verileriyle geçici alanda):**
+  - **24 bağımsız test (`data/test_yorumlari.json`):**
+    - Önce: Duygu `19/24`, Kategori `16/24`, Şikâyet `14/24`, Tam eşleşme `10/24`
+    - Sonra: Duygu **`24/24`**, Kategori **`24/24`**, Şikâyet **`24/24`**, Tam eşleşme **`24/24`**
+  - **3.000 yorum (`data/yorumlar.json`):**
+    - Önce: `{"olumlu":1019,"olumsuz":482,"notr":1395,"karisik":104}` · Kategorisiz olumsuz (`sikayetler=[]`): `305 / 482`
+    - Sonra: `{"olumlu":1035,"olumsuz":783,"notr":976,"karisik":206}` · Kategorisiz olumsuz (`sikayetler=[]`): **`33 / 783`** (kalan 33 örnek belirsiz/genel ifadelerdir; zorla kategori atanmadı)
+- **Test verisi kaynağı:** Ana test paketi kendi bağımsız/zorunlu vakalarıyla, entegrasyon doğrulaması ise `origin/icerik` verileri branch'e eklenmeden geçici alanda çalıştırıldı.
 
 ## Bilinen sınırlar ve açık sorunlar
 - **İroni / alay:** Kural tabanlı yaklaşım ironiyi güvenilir biçimde tespit edemez (örn. *"Kargo efsane, sadece bir ay bekledik"* gibi cümlelerde hem alaycı hem gerçek karışık okuma mümkündür; motor bunu nesnel gecikme + olumlu kelime nedeniyle `karisik` ve `sikayetler: ["kargo"]` olarak etiketler).

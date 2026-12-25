@@ -46,7 +46,9 @@
     "mhs": "müşteri hizmetleri",
     "tırtt": "tırt",
     "bi": "bir",
-    "cok": "çok"
+    "cok": "çok",
+    "msj": "mesaj",
+    "hiz": "hizmetleri"
   },
   "ascii_eslemeler": {
     "urun": "ürün",
@@ -174,6 +176,17 @@
     "ugrastirdi": "uğraştırdı",
     "ucretsizdi": "ücretsizdi",
     "sureci": "süreci",
+    "iyidir": "iyidir",
+    "iyiydi": "iyiydi",
+    "icin": "için",
+    "olculeri": "ölçüleri",
+    "olcu": "ölçü",
+    "kurulumda": "kurulumda",
+    "gorustum": "görüştüm",
+    "uzadi": "uzadı",
+    "sarkti": "sarkti",
+    "agritiyor": "ağrıtıyor",
+    "agridi": "ağrıdı",
     "basarili": "başarılı"
   },
   "pekistirecler": [

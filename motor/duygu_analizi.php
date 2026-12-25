@@ -193,7 +193,8 @@ function dokuAnalizNormalizeEt(string $yorum, array $sozluk): string
     // Birleştirici noktalama/aksan kalıntılarını ve fazla boşlukları sadeleştir.
     $metin = preg_replace('/\s+/u', ' ', $metin) ?? $metin;
 
-    // 1) Noktalama temizliğinden ÖNCE eğik çizgi içeren kısaltmaları (f/p, 10/10 vb.) koru.
+    // 1) Noktalama temizliğinden ÖNCE eğik çizgi/nokta içeren kısaltmaları (f/p, 10/10, müşteri hiz.) koru.
+    $metin = preg_replace('/(?<![\p{L}\p{N}])müşteri\s+hiz\.(?![\p{L}\p{N}])/u', 'müşteri hizmetleri', $metin) ?? $metin;
     foreach ($sozluk['kisaltmalar'] as $kisaltma => $karsilik) {
         if (str_contains($kisaltma, '/')) {
             $desen = '/(?<![\p{L}\p{N}])' . preg_quote($kisaltma, '/') . '(?![\p{L}\p{N}])/u';
@@ -253,8 +254,8 @@ function dokuAnalizDesen(string $ifade, bool $ekIzinli): string
     if ($uzunluk < 5) {
         return '/(?<![\p{L}\p{N}])' . $kacisli . '(?![\p{L}\p{N}])/u';
     }
-    // Sık Türkçe isim/sıfat/fiil çekim ekleri (kısa köklerde yanlış eşleşmeyi önlemek için ≥5 karakter).
-    $ek = '(?:ym[ıiuü][sş]|y[dt][ıiuü]|[dt][ıiuü]|m[ıiuü]|s[ıiuü]|y[ıiuü]|l[ae]r|l[ıiuü]|l[ıi]k|l[uü]k|[dt][ıiuü]r|m[ıiuü][sş]|[ıiuü]m|[aeıiuü])?';
+    // Sık Türkçe isim/sıfat/fiil çekim ve hal ekleri (kısa köklerde yanlış eşleşmeyi önlemek için ≥5 karakter).
+    $ek = '(?:ym[ıiuü][sş]|y[dt][ıiuü]|[dt][ıiuü]|m[ıiuü]|s[ıiuü]|y[ıiuü]|l[ae]r(?:[ıiuü]?(?:n[dt]?[ae]n?|n[ıiuü]n)?)?|l[ıiuü]|l[ıi]k|l[uü]k|[dt][ıiuü]r|m[ıiuü][sş]|[ıiuü]m|n?[dt][ae]n?|n?[ıiuü]n|y?[ae]|[aeıiuü])?';
     return '/(?<![\p{L}\p{N}])' . $kacisli . $ek . '(?![\p{L}\p{N}])/u';
 }
 
@@ -315,7 +316,8 @@ function yorumAnalizEt(string $yorum): array
     $toplamOlumlu = 0;
     $toplamOlumsuz = 0;
     $agirOlumsuzVar = false;
-    $devamTeslimatDeseni = '/(?<![\p{L}\p{N}])(?:geç\s+geldi|gelmedi|gelmiyor|getirmediler|gecikti|gecikiyor|yavaş(?:tı)?|eksik\s+geldi|yanlış\s+geldi|kırık\s+geldi|hasarlı\s+geldi|defolu\s+geldi|içi\s+hasarlı|içi\s+kırık|parçalanmış|ulaşmadı|elimize\s+ulaşmadı|elime\s+ulaşmadı|henüz\s+ulaşmadı)(?![\p{L}\p{N}])/u';
+    $devamTeslimatDeseni = '/(?<![\p{L}\p{N}])(?:geç\s+geldi|gelmedi|gelmediler|gelmiyor|getirmediler|gecikti|gecikiyor|yavaş(?:tı)?|eksik\s+geldi|yanlış\s+geldi|kırık\s+geldi|hasarlı\s+geldi|defolu\s+geldi|içi\s+hasarlı|içi\s+kırık|parçalanmış|ulaşmadı|elimize\s+ulaşmadı|elime\s+ulaşmadı|henüz\s+ulaşmadı|boşa\s+gitti)(?![\p{L}\p{N}])/u';
+    $devamMusteriDeseni = '/(?<![\p{L}\p{N}])(?:cevap\s+yok|dönüş\s+yok|tık\s+yok|bilgi\s+alamadım|geri\s+dönmediler|açmıyorlar|cevap\s+vermiyor(?:lar)?|ilgilenmiyor(?:lar)?|ilgilenmediler)(?![\p{L}\p{N}])/u';
     $devamFiyatDeseni = '/(?<![\p{L}\p{N}])(?:değmez|hak\s+etmiyor|boşa\s+gitti|yazık\s+oldu)(?![\p{L}\p{N}])/u';
     $beklentiAltiDeseni = '/(?<![\p{L}\p{N}])(?:beklentimin\s+(?:çok\s+)?altında|beklentimi\s+karşılamadı)(?![\p{L}\p{N}])/u';
 
@@ -326,8 +328,9 @@ function yorumAnalizEt(string $yorum): array
             continue;
         }
 
-        // "sadece" ve diğer bağlaçları/virgülleri ayraç türüyle işaretle.
+        // "sadece", yüklem/sıfat sonrası karşıtlık bildiren "de/da" ve diğer bağlaçları/virgülleri ayraç türüyle işaretle.
         $isaretli = preg_replace('/(?<![\p{L}\p{N}])sadece(?![\p{L}\p{N}])/u', ' ##SADECE## ', $cumle) ?? $cumle;
+        $isaretli = preg_replace('/(?<![\p{L}\p{N}])(geldi|oldu|bitti|yaptı|döndü|çıktı|kaldı|verdi|etti|aldı|durdu|güzel|iyi|hoş|rahat|hızlı|sağlam|kaliteli|uygun)\s+(?:de|da)(?![\p{L}\p{N}])/u', '$1 ##BAGLAC## ', $isaretli) ?? $isaretli;
         $isaretli = preg_replace($sozluk['baglac_deseni'], ' ##BAGLAC## ', $isaretli) ?? $isaretli;
         $isaretli = str_replace(',', ' ##VIRGUL## ', $isaretli);
         $tokenler = preg_split('/(##BAGLAC##|##VIRGUL##|##SADECE##)/u', $isaretli, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$cumle];
@@ -483,12 +486,12 @@ function yorumAnalizEt(string $yorum): array
                 $duyguMaskeli
             ) ?? $duyguMaskeli;
 
-            // Dinamik kusur yokluğu ("<kusur/olumsuz_kelime> [1 kelime] yok(tu/tur/muş)?") -> olumlu.
+            // Dinamik kusur yokluğu ("<kusur/olumsuz_kelime> [1 kelime] yok(tu/tur/muş)?|çıkmadı|gelmedi|gelmiyor|olmadı|kalmadı") -> olumlu.
             // Soldan açgözlü eşleşmede "hiçbir çizik yoktu" gibi durumları kaçırmamak için
             // hem ilk kelimeyi hem de varsa ikinci kelimeyi kontrol eder.
-            $kusurIsimleri = ['kusur', 'defo', 'hasar', 'leke', 'sorun', 'sıkıntı', 'problem', 'hata', 'çatlak', 'eksik', 'kırık', 'çizik'];
+            $kusurIsimleri = ['kusur', 'defo', 'hasar', 'leke', 'sorun', 'sıkıntı', 'problem', 'hata', 'çatlak', 'eksik', 'kırık', 'çizik', 'ses', 'boşluk'];
             $duyguMaskeli = preg_replace_callback(
-                '/(?<![\p{L}\p{N}])([\p{L}\p{N}]+)(?:\s+([\p{L}\p{N}]+))?\s+yok(?:tu|tur|muş)?(?![\p{L}\p{N}])/u',
+                '/(?<![\p{L}\p{N}])([\p{L}\p{N}]+)(?:\s+([\p{L}\p{N}]+))?\s+(?:yok(?:tu|tur|muş)?|çıkmadı|gelmedi|gelmiyor|olmadı|kalmadı)(?![\p{L}\p{N}])/u',
                 static function (array $eslesme) use ($sozluk, $kusurIsimleri, &$parcaOlumlu): string {
                     $kelime1 = $eslesme[1];
                     $kelime2 = $eslesme[2] ?? '';
@@ -537,6 +540,8 @@ function yorumAnalizEt(string $yorum): array
                     $devamTeslimat = $oncekiTek === 'kargo' || $oncekiTek === 'montaj';
                     if ($devamTeslimat && ($gecikmeVar > 0 || preg_match($devamTeslimatDeseni, $parca) === 1)) {
                         $sikayetler[] = $oncekiTek;
+                    } elseif ($oncekiTek === 'musteri_hizmetleri' && preg_match($devamMusteriDeseni, $parca) === 1) {
+                        $sikayetler[] = 'musteri_hizmetleri';
                     } elseif ($oncekiAyrac !== 'baglac' && $oncekiTek === 'fiyat' && preg_match($devamFiyatDeseni, $parca) === 1) {
                         $sikayetler[] = 'fiyat';
                     }
