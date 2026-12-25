@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doku Mobilya · Görsel taslak</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <style>
+    .draft-main { padding-block: 46px 60px; }
+    .draft-hero { position: relative; overflow: hidden; padding: clamp(24px, 5vw, 56px); border-radius: 24px; border: 1px solid #dec8a5; background: linear-gradient(115deg, #f9e8cc, #f4d5ac); }
+    .draft-hero::after { content: '✳'; position: absolute; right: 6%; top: 0; font-size: clamp(5rem, 18vw, 14rem); line-height: 1; color: #bd652b; opacity: .14; pointer-events: none; }
+    .eyebrow { color: #873323; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; font-size: .75rem; margin-bottom: 12px; }
+    .draft-hero p:last-child { margin-top: 14px; max-width: 48ch; color: #514333; }
+    .samples { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: 28px; margin-top: 38px; align-items: start; }
+    .samples h2 { margin-bottom: 16px; }
+    .review-sample { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--red); padding: 22px; border-radius: var(--radius); }
+    .review-sample p { margin-top: 12px; }
+    .review-sample .muted { font-size: .9rem; }
+    @media(max-width: 700px) { .samples { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <span class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h22M3 14h22M3 20h22M8 3v22M14 3v22M20 3v22"/></svg></span>Doku Mobilya</span>
+    <nav class="site-nav" aria-label="Ana menü"><a href="#taslak" aria-current="page">Ana sayfa</a><a href="#yorum">Yorumlar</a><a href="#analiz">Analiz</a></nav>
+  </div></header>
+  <main class="wrap draft-main" id="taslak">
+    <section class="draft-hero"><p class="eyebrow">Doku Mobilya</p><h1>Evinde yerini bulur.</h1><p>Günlük yaşam için sıcak, sade ve rahat mobilyalar.</p></section>
+    <div class="samples">
+      <section><h2>Ürün kartı</h2><article class="product-card"><img class="product-image" src="../../assets/images/koltuk.svg" alt="Yeşil üç kişilik koltuk çizimi"><div class="product-body"><span class="badge">Oturma Odası</span><h3>Ada Koltuk</h3><p class="muted">Üç kişilik, açık renk kumaş koltuk.</p><p class="price">12.990 TL</p></div></article></section>
+      <section id="yorum"><h2>Yorum rozeti</h2><article class="review-sample"><span class="badge badge-mixed">Karışık</span> <span class="badge badge-complaint">Şikâyet · Kargo</span><p>Koltuk güzel ama kargo geç geldi.</p><p class="muted">Deniz K. · Ada Koltuk</p></article><p id="analiz" class="muted" style="margin-top:16px">Bu örnekte menü, ürün kartı ve yorum görünümü sunulur.</p></section>
+    </div>
+  </main>
+</body>
+</html>

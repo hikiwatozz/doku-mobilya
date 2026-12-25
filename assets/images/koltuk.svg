@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" role="img" aria-label="Yeşil kumaş koltuk çizimi">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f1e4ca"/><stop offset="1" stop-color="#e2cba7"/></linearGradient>
+    <linearGradient id="fabric" x2="0" y2="1"><stop stop-color="#608069"/><stop offset="1" stop-color="#365740"/></linearGradient>
+    <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1h5M1 0v5" stroke="#d8e1c8" stroke-opacity=".10" stroke-width=".7"/></pattern>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h660v400H0z"/>
+  <path fill="#c69e74" d="M0 295h660v105H0z"/>
+  <path stroke="#b38d67" d="M0 295h660M0 343h660M98 295l-24 105m192-105-8 105m174-105 15 105m125-105 35 105" opacity=".65"/>
+  <ellipse cx="331" cy="345" rx="256" ry="24" fill="#9a7655" opacity=".35"/>
+  <path fill="#69442e" d="M132 315h18l-4 32h-12zm377 0h18l-3 32h-12z"/>
+  <rect x="119" y="129" width="421" height="171" rx="32" fill="#304e3b"/>
+  <g fill="url(#fabric)" stroke="#304e3b" stroke-width="2">
+    <rect x="137" y="134" width="128" height="115" rx="20"/>
+    <rect x="266" y="134" width="128" height="115" rx="20"/>
+    <rect x="395" y="134" width="128" height="115" rx="20"/>
+    <path d="M132 245q0-13 17-15h363q17 2 17 15v64q0 17-19 17H149q-17 0-17-17z"/>
+    <path d="M150 244q3-11 18-11h92q10 0 10 12v28H150zm121 1q0-12 12-12h92q12 0 12 12v28H271zm117 0q0-12 12-12h93q15 0 17 12v28H388z"/>
+    <rect x="108" y="211" width="47" height="107" rx="19"/>
+    <rect x="505" y="211" width="47" height="107" rx="19"/>
+  </g>
+  <path fill="url(#weave)" d="M139 154q0-18 18-18h348q18 0 18 18v81H139zM155 275h350v43H155z"/>
+  <path d="m162 181 48-9 12 50-50 9z" fill="#ad493b" stroke="#8f382d" stroke-width="2"/>
+  <path d="m178 186 29 30m-36-21 28 30m-14-43 30 30" stroke="#d47b58" stroke-width="2" opacity=".7"/>
+</svg>
