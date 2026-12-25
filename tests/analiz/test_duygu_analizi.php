@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Doku Mobilya - Duygu analizi otomatik test paketi (A5).
+ * İnegöl Mobilya - Duygu analizi otomatik test paketi (A5).
  * Çalıştırma: php tests/analiz/test_duygu_analizi.php
  */
 

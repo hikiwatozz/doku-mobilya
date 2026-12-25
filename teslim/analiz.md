@@ -1,9 +1,10 @@
-# Duygu Analizi Teslim Notu (`analiz`)
+# Duygu Analizi Teslim Notu (`analiz`) • İnegöl Mobilya
 
 ## Alınan kararlar
 - Rol: Duygu analizi sorumlusu (`analiz` branch'i).
-- Çalışma alanı: `C:/Users/Emir/Desktop/dokumob/doku-mobilya`, branch `analiz...origin/analiz`.
-- Ortam: PHP 8.3.36 (`C:\xampp\php\php.exe`), `mbstring` ve `json` aktif.
+- Proje / Marka: **İnegöl Mobilya** (GitHub repository adı: `doku-mobilya`).
+- Çalışma alanı: `doku-mobilya` proje kökü, branch `analiz...origin/analiz`.
+- Ortam: PHP 8.2.12 (`C:\xampp\php\php.exe`), `mbstring`, `json` ve `pcre` aktif.
 - **Dil sözlüğü kapsamı (1. karar durağı):** Seçenek A (dengeli temel set, hiçbir örnek çıkarılmadan) + Seçenek B'den ek internet argosu ve yöresel ifadelerin füzyonu.
 - **Belirsiz yorumlar (2. karar durağı):**
   - `"Kargo efsane, sadece bir ay bekledik"` → Kullanıcı `olumlu` veya `karisik` arasında seçimi devretti. Nesnel gecikme şikâyeti (`bir ay bekledik`) bulunduğu için **`karisik`** seçildi; virgülle devam eden konusuz gecikme/teslimat şikâyeti bir önceki tekil konuyu (`kargo`) devralır (`kategoriler: ["kargo"]`, `sikayetler: ["kargo"]`).
@@ -24,7 +25,7 @@
   - Parçada başka konu yoksa `beklentimin altında / beklentimi karşılamadı` ürün kalitesine (`kalite`) bağlanır.
   - Kapak/hizalama (`tam kapanmıyor`, `kapanmıyor`, `yerine oturmuyor`, `ayarı bozuk`, `hizalı değil`) `montaj` şikâyetine de bağlanır (`Dolap kapakları tam kapanmıyor, menteşeler yamuk` → `["kalite","montaj"]`).
   - `yay/yayları/batıyor/uyuyamadım` → `konfor` + `olumsuz`; `sallanıyor/gıcırdıyor` → hem `kalite` hem `konfor`; `hemen dönüş yaptı/sorun çözüldü` → `olumlu`; `fotoğraftaki gibi değil` → `olumsuz` + `kalite`.
-  - **Dar sözleşme istisnası (`agir_olumsuz_ifadeler`):** Ekip üyesinin açık kararıyla `kazık gibi sert`, `taş gibi sert`, `beton gibi sert`, `tamamen kırık`, `paramparça`, `kırık dökük`, `kullanılmaz halde`, `hiç kullanılmıyor`, `hiç uyuyamadım`, `hiç uyuyamadık` ifadeleri geçtiğinde hafif olumlu ifadeler bastırılır ve sonuç **`olumsuz`** döner (zorunlu 12 vaka ve sözleşme örneği `karisik` olarak korunmuştur).
+  - **Dar sözleşme istisnası (`agir_olumsuz_ifadeler`):** Ekip üyesinin açık kararıyla (devralma oturumunda da korunması onaylandı) `kazık gibi sert`, `taş gibi sert`, `beton gibi sert`, `tamamen kırık`, `paramparça`, `kırık dökük`, `kullanılmaz halde`, `hiç kullanılmıyor`, `hiç uyuyamadım`, `hiç uyuyamadık` ifadeleri geçtiğinde hafif olumlu ifadeler bastırılır ve sonuç **`olumsuz`** döner (zorunlu 12 vaka ve sözleşme örneği `karisik` olarak korunmuştur).
 - **Derin QA turu (5. tur — 40 zorlayıcı test):**
   - Kusur yokluğu olumsuzlaması eklendi (`<kusur/olumsuz_kelime> [1 kelime] yok(tu/tur/muş)?` → olumlu; örn. `Çizik yok, kırık yok, kusur yok`, `eksik vida yok`).
   - Dinamik `değil` olumsuzlaması `değilim / değiliz / değilsin / değildim / değildik` çekimlerini kapsayacak şekilde genişletildi (`pişman değilim` → olumlu).
@@ -47,11 +48,11 @@
 - [x] A2. Ayrı kopyada Türkçe `İ/I` uyumlu küçük harf dönüşümü, fazla boşluk temizliği, uzatılmış harf daraltma (`berbaaat`, `süüüper` vb.), eğik çizgi içeren kısaltmaların (`f/p`, `10/10`) noktalama temizliğinden önce korunması ve eksik Türkçe karakter/argo/yöresel eşlemeleri (`cok`, `müqq`, `rezlt`, `gelmio`, `cillop gibi`, `tıkır tıkır`, `cortladı` vb.) uygulandı. Pekiştireçler (`aşırı`, `acayip`, `baya` vb.) tek başına olumsuz sayılmaz (`Aşırı iyi` → `olumlu`).
 - [x] A3. Uzun ifadeler ve olumsuzlama kalıpları önce eşleştirilip maskelenir (`kötü değil`, `hiç beğenmedim`, `memnun değilim`, `geç geldi`, `gelmedi`, `3 hafta sürdü`, `fena değil`). `kalitesiz` içinde `kalite` veya `kaliteli` ayrıca sayılmaz. Sözcük sınırları (`/u`) ve ≥5 karakterli köklerde sık Türkçe ek biçimleri kullanılır.
 - [x] A4. Cümle ayraçları, karşıtlık bağlaçları (`ama`, `fakat`, `ancak`, `lakin`, `yalnız`, `oysa`, `halbuki`, `ne var ki`, `buna rağmen`) ve virgülle ayrılan devam parçaları ayrı değerlendirilir. Ortak yüklemde birden çok konu şikâyete alınır (`Kargo ve montaj berbattı` → 2 şikâyet). Tek yorumdaki tekrarlar tekilleştirilir, `sikayetler` her zaman `kategoriler` alt kümesidir. Virgülle devam eden konusuz gecikme/teslimat şikâyeti yalnızca önceki parçada tek konu varsa o konuyu devralır. Yıldız puanı girdi olarak alınmaz.
-- [x] A5. Otomatik test dosyası `tests/analiz/test_duygu_analizi.php` yazıldı ve QA turları sonrası genişletildi: 1 yükleme çıktısı + 12 zorunlu vaka + 1 sözleşme örneği + 64 özgün/regresyon vakası + 1 bozuk sözlük istisna kontrolü (toplam 79 kontrol) ve 3.000 çağrılık süre ölçümü çalıştırıldı.
+- [x] A5. Otomatik test dosyası `tests/analiz/test_duygu_analizi.php` yazıldı ve QA turları sonrası genişletildi: 1 yükleme çıktısı + 12 zorunlu vaka + 1 sözleşme örneği + 75 özgün/regresyon vakası + 1 bozuk sözlük istisna kontrolü (toplam 90 kontrol) ve 3.000 çağrılık süre ölçümü çalıştırıldı.
 - [x] A6. Çalıştırma komutu, test sonuçları, süre ölçümü, örnek çıktı ve sınırlar bu dosyaya kaydedildi.
 
 ## Sıradaki iş
-- [ ] Kullanıcı incelemesi ve açık onay sonrası `analiz` branch'ine commit + `git push -u origin analiz` ve push doğrulaması.
+- [ ] Kullanıcı incelemesi ve açık onay sonrası `analiz` branch'ine final commit + `git push -u origin analiz` ve push doğrulaması.
 
 ## Değiştirilen yollar
 - `motor/duygu_analizi.php`
@@ -63,13 +64,14 @@
 
 ## Testler
 - **Çalıştırma komutu:** `C:\xampp\php\php.exe tests/analiz/test_duygu_analizi.php` (PHP `PATH`'te ise `php tests/analiz/test_duygu_analizi.php`)
-- **Sözdizimi kontrolleri:**
+- **Sözdizimi ve JSON kontrolleri:**
   - `C:\xampp\php\php.exe -l motor/duygu_analizi.php` → `No syntax errors detected`
   - `C:\xampp\php\php.exe -l tests/analiz/test_duygu_analizi.php` → `No syntax errors detected`
-- **Otomatik test sonucu:** `Toplam kontrol: 79 | Geçen: 79 | Kalan: 0` (`SONUÇ: GEÇTİ`, çıkış kodu `0`)
-- **Ek QA paketleri:** 1. stres `25/25`, 2. stres `22/22`, 3. derin QA `40/40`, 4. fuzz QA `38/38` (gerileme yok).
+  - `motor/argo.json`, `motor/kategoriler.json`, `motor/kelimeler.json` → `JSON_THROW_ON_ERROR` doğrulaması `OK`
+- **Otomatik test sonucu:** `Toplam kontrol: 90 | Geçen: 90 | Kalan: 0` (`SONUÇ: GEÇTİ`, çıkış kodu `0`)
+- **Önceki oturum QA notu:** Önceki bilgisayarda yürütülen ek QA turlarından (1. stres `25/25`, 2. stres `22/22`, 3. derin QA `40/40`, 4. fuzz QA `38/38`) türetilen regresyon vakaları `tests/analiz/test_duygu_analizi.php` içine kalıcı olarak eklenmiştir (bu oturumda ayrıca ayrı QA dosyaları bulunmadığından yalnız repodaki 90 kontrollük ana test paketi çalıştırıldı).
 - **Kontrol kapsamı:** Tüm satırlarda `duygu`, `kategoriler`, `sikayetler` küme eşitliği, tekrarsızlık, `sikayetler ⊆ kategoriler`, yalnızca izinli anahtar ve sabit değerler, yükleme anında boş çıktı ve bozuk JSON için istisna fırlatma.
-- **3.000 çağrı süre ölçümü:** `1962.48 ms` (çağrı başı `0.6542 ms`)
+- **3.000 çağrı süre ölçümü:** `2051.46 ms` (çağrı başı `0.6838 ms`)
 - **Örnek fonksiyon çıktısı (`Koltuk kaliteli ama kargo geç geldi`):**
   ```json
   {"duygu":"karisik","kategoriler":["kalite","kargo"],"sikayetler":["kargo"]}
@@ -81,7 +83,7 @@
 - **Örtük/dereceli ifadeler:** *"fena değil"*, *"kötü değil"* gibi ifadeler ekip kararı gereği olumlu sayılmıştır; bağlama göre nötr okunabilen yorumlarda farklılık oluşabilir.
 - **Sözlük ve ek sınırları:** Çok kısa (<5 karakter) köklerde yanlış pozitif riskini önlemek için otomatik ek genişletme kapalıdır; sözlükte bulunmayan nadir yöresel ifadeler veya yazım hataları kaçabilir.
 - **Dar sözleşme sapması (`agir_olumsuz_ifadeler`):** Ortak sözleşmedeki *"Hem olumlu hem olumsuz ifade varsa karışık"* kuralına, ekip üyesi kararıyla yalnız şiddetli fiziksel/kullanılamazlık ifadeleri (`kazık gibi sert`, `tamamen kırık`, `paramparça`, `hiç uyuyamadım` vb.) için `olumsuz` döndüren dar istisna eklendi. Tüm zorunlu testler ve `karisik` beklentileri etkilenmemiştir.
-- **Doğruluk uyarısı:** Otomatik testlerdeki 79/79 (ve ek QA paketlerindeki 125/125) geçme oranı yalnızca tanımlı sözleşme ve kontrol vakalarını yansıtır; gerçek kullanıcı yorumlarındaki genel doğruluk oranı değildir.
+- **Doğruluk uyarısı:** Otomatik testlerdeki 90/90 geçme oranı yalnızca tanımlı sözleşme ve kontrol vakalarını yansıtır; gerçek kullanıcı yorumlarındaki genel doğruluk oranı değildir.
 
 ## Bağımsız çalıştırma adımları
 1. `php -l motor/duygu_analizi.php`
