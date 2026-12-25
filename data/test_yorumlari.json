@@ -1,0 +1,275 @@
+[
+  {
+    "yorum": "Kanepeyi beklediğim gün getirdiler, paketleme de iyiydi.",
+    "beklenen": {
+      "duygu": "olumlu",
+      "kategoriler": [
+        "kargo",
+        "kalite"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "yorum": "Berjerin oturumu baya rahat, akşamları orda kitap okuyorum.",
+    "beklenen": {
+      "duygu": "olumlu",
+      "kategoriler": [
+        "konfor"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "yorum": "Montajı şıp diye bitirdiler, valla temiz iş çıkardılar.",
+    "beklenen": {
+      "duygu": "olumlu",
+      "kategoriler": [
+        "montaj",
+        "kalite"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "yorum": "Masanın tablası sağlam duruyor, fiyatı da gayet makul.",
+    "beklenen": {
+      "duygu": "olumlu",
+      "kategoriler": [
+        "kalite",
+        "fiyat"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "yorum": "Destek ekibi ölçü soruma hemen döndü, çok yardımcı oldular.",
+    "beklenen": {
+      "duygu": "olumlu",
+      "kategoriler": [
+        "musteri_hizmetleri"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "yorum": "Sandalye belimi destekliyor, yüksekliğini ayarlamak da kolay.",
+    "beklenen": {
+      "duygu": "olumlu",
+      "kategoriler": [
+        "konfor"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "yorum": "Kargo gecikti, üstelik montaj randevusuna da gelmediler.",
+    "beklenen": {
+      "duygu": "olumsuz",
+      "kategoriler": [
+        "kargo",
+        "montaj"
+      ],
+      "sikayetler": [
+        "kargo",
+        "montaj"
+      ]
+    }
+  },
+  {
+    "yorum": "Dolabın kapağı yamuk, bu fiyata hiç olmadı ya.",
+    "beklenen": {
+      "duygu": "olumsuz",
+      "kategoriler": [
+        "kalite",
+        "fiyat"
+      ],
+      "sikayetler": [
+        "kalite",
+        "fiyat"
+      ]
+    }
+  },
+  {
+    "yorum": "Destek hattına üç kere yazdım ya, hâlâ cevap yok.",
+    "beklenen": {
+      "duygu": "olumsuz",
+      "kategoriler": [
+        "musteri_hizmetleri"
+      ],
+      "sikayetler": [
+        "musteri_hizmetleri"
+      ]
+    }
+  },
+  {
+    "yorum": "Koltukta yarım saat oturdum, sırtım ağrıdı.",
+    "beklenen": {
+      "duygu": "olumsuz",
+      "kategoriler": [
+        "konfor"
+      ],
+      "sikayetler": [
+        "konfor"
+      ]
+    }
+  },
+  {
+    "yorum": "Masa sallanıyor, kenarındaki kaplama da kalkmış.",
+    "beklenen": {
+      "duygu": "olumsuz",
+      "kategoriler": [
+        "kalite"
+      ],
+      "sikayetler": [
+        "kalite"
+      ]
+    }
+  },
+  {
+    "yorum": "Montaj icin bi daha izin almam gerekti, ekip gelmedi.",
+    "beklenen": {
+      "duygu": "olumsuz",
+      "kategoriler": [
+        "montaj"
+      ],
+      "sikayetler": [
+        "montaj"
+      ]
+    }
+  },
+  {
+    "yorum": "Koltuk rahat ama teslimat iki gün sarktı.",
+    "beklenen": {
+      "duygu": "karisik",
+      "kategoriler": [
+        "konfor",
+        "kargo"
+      ],
+      "sikayetler": [
+        "kargo"
+      ]
+    }
+  },
+  {
+    "yorum": "Kargo vaktinde geldi de kurulumda iki vida eksikti.",
+    "beklenen": {
+      "duygu": "karisik",
+      "kategoriler": [
+        "kargo",
+        "montaj"
+      ],
+      "sikayetler": [
+        "montaj"
+      ]
+    }
+  },
+  {
+    "yorum": "Masanın işçiliği güzel, yalnız fiyatı biraz yüksek geldi.",
+    "beklenen": {
+      "duygu": "karisik",
+      "kategoriler": [
+        "kalite",
+        "fiyat"
+      ],
+      "sikayetler": [
+        "fiyat"
+      ]
+    }
+  },
+  {
+    "yorum": "Müşteri hizmetleri hızlı döndü ama montaj için geç randevu verdiler.",
+    "beklenen": {
+      "duygu": "karisik",
+      "kategoriler": [
+        "musteri_hizmetleri",
+        "montaj"
+      ],
+      "sikayetler": [
+        "montaj"
+      ]
+    }
+  },
+  {
+    "yorum": "Berjerin kumaşı güzel de oturumu bana sert geldi.",
+    "beklenen": {
+      "duygu": "karisik",
+      "kategoriler": [
+        "kalite",
+        "konfor"
+      ],
+      "sikayetler": [
+        "konfor"
+      ]
+    }
+  },
+  {
+    "yorum": "İndirimde aldım, fiyatı iyiydi; kargo işi baya uzadı ya.",
+    "beklenen": {
+      "duygu": "karisik",
+      "kategoriler": [
+        "fiyat",
+        "kargo"
+      ],
+      "sikayetler": [
+        "kargo"
+      ]
+    }
+  },
+  {
+    "yorum": "Kargo için salı gününü seçtik.",
+    "beklenen": {
+      "duygu": "notr",
+      "kategoriler": [
+        "kargo"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "yorum": "Montajı cumartesiye planladık.",
+    "beklenen": {
+      "duygu": "notr",
+      "kategoriler": [
+        "montaj"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "yorum": "Masa geldi, daha kurmadık.",
+    "beklenen": {
+      "duygu": "notr",
+      "kategoriler": [],
+      "sikayetler": []
+    }
+  },
+  {
+    "yorum": "Fiyatına baktım, siparişi dün verdim.",
+    "beklenen": {
+      "duygu": "notr",
+      "kategoriler": [
+        "fiyat"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "yorum": "Sandalye iki kutuda geldi, kutuları açmadım henüz.",
+    "beklenen": {
+      "duygu": "notr",
+      "kategoriler": [
+        "kargo"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "yorum": "Koltuk salonda şimdilik pencerenin önünde duruyor.",
+    "beklenen": {
+      "duygu": "notr",
+      "kategoriler": [],
+      "sikayetler": []
+    }
+  }
+]

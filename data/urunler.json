@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "ad": "L Koltuk",
+    "kategori": "Oturma Odası",
+    "fiyat": 32990,
+    "aciklama": "Geniş oturumu ve çıkarılabilir sırt minderleri var. Köşe kısmında uzanmak için de yer kalıyor."
+  },
+  {
+    "id": 2,
+    "ad": "Üçlü Kanepe",
+    "kategori": "Oturma Odası",
+    "fiyat": 24990,
+    "aciklama": "Üç kişilik oturumuyla salon için bir seçenek. İnce kolçakları ve yüksek ayakları var."
+  },
+  {
+    "id": 3,
+    "ad": "Berjer",
+    "kategori": "Oturma Odası",
+    "fiyat": 10990,
+    "aciklama": "Yüksek sırtlığı ve geniş oturumu olan tek kişilik koltuk. Okuma köşelerine de sığıyor."
+  },
+  {
+    "id": 4,
+    "ad": "Çift Kişilik Karyola",
+    "kategori": "Yatak Odası",
+    "fiyat": 14990,
+    "aciklama": "160 × 200 cm yatak için karyola çerçevesi. Başlığı ve çıtalı tabanı pakete dahil, yatak ayrı satılır."
+  },
+  {
+    "id": 5,
+    "ad": "Sürgülü Gardırop",
+    "kategori": "Yatak Odası",
+    "fiyat": 22990,
+    "aciklama": "İki sürgülü kapısı, askı bölümü ve rafları var. Kapakları açarken önde ekstra alan gerektirmiyor."
+  },
+  {
+    "id": 6,
+    "ad": "Şifonyer",
+    "kategori": "Yatak Odası",
+    "fiyat": 8990,
+    "aciklama": "Dört çekmeceli şifonyerin üst yüzeyi günlük eşyalar için de kullanılabilir. Duvara sabitleme aparatı dahildir."
+  },
+  {
+    "id": 7,
+    "ad": "Açılır Yemek Masası",
+    "kategori": "Yemek Odası",
+    "fiyat": 8990,
+    "aciklama": "Dört kişilik masa, ortasındaki ek tabla açıldığında altı kişiye kadar yer sağlar."
+  },
+  {
+    "id": 8,
+    "ad": "Yemek Sandalyesi",
+    "kategori": "Yemek Odası",
+    "fiyat": 3490,
+    "aciklama": "Sırtı hafif kavisli, oturma yüzeyi kumaş kaplı tek sandalye. Fiyat bir adet içindir."
+  },
+  {
+    "id": 9,
+    "ad": "Konsol",
+    "kategori": "Yemek Odası",
+    "fiyat": 16990,
+    "aciklama": "Kapaklı bölümleri ve ortada bir çekmecesi var. Servis tabaklarını ve masa örtülerini bir arada tutar."
+  },
+  {
+    "id": 10,
+    "ad": "Çalışma Masası",
+    "kategori": "Çalışma Odası",
+    "fiyat": 5990,
+    "aciklama": "120 × 60 cm tablası ve kablo geçiş deliği var. Dizüstü bilgisayar ve defter için düz bir çalışma alanı sunuyor."
+  },
+  {
+    "id": 11,
+    "ad": "Kitaplık",
+    "kategori": "Çalışma Odası",
+    "fiyat": 6490,
+    "aciklama": "Beş raflı, açık yüzlü kitaplık. Devrilmeyi önlemek için duvara sabitleme aparatıyla birlikte gelir."
+  },
+  {
+    "id": 12,
+    "ad": "Çalışma Sandalyesi",
+    "kategori": "Çalışma Odası",
+    "fiyat": 7490,
+    "aciklama": "Yüksekliği ayarlanabilen, tekerlekli çalışma sandalyesi. Sırt desteği ve kolçakları var."
+  }
+]
