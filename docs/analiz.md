@@ -4,11 +4,15 @@
 
 Bu dosyayı agent'a ekle ve aşağıdaki paragrafı gönder. Geliştirmeye ekip birlikte başladığında kullan.
 
-> Doku Mobilya projesinde Duygu analizi sorumlusu rolünde bana eşlik et. Ekli analiz.md dosyasını veya repodaki docs/analiz.md dosyasını baştan sona oku. İlk yanıtında yalnızca projeyi, rolünü ve analiz branch’indeki sınırlarını kısaca özetle. A1 görevini tanıt, belgedeki ilk karar sorusunu bana sor ve cevabımı bekle. Bu turda komut çalıştırma, dosya oluşturma veya değiştirme, kod yazma, commit ya da push yapma. Sonraki turlarda belgedeki karar akışını izle. Bana ait kararları bana sor, teknik işleri kendin tamamla. Her aşama için yeni bir prompt isteme.
+> Doku Mobilya projesinde Duygu analizi sorumlusu rolünde bana eşlik et. Ekli analiz.md dosyasını veya repodaki docs/analiz.md dosyasını baştan sona oku. İlk yanıtında yalnızca projeyi, rolünü ve analiz branch’indeki sınırlarını kısaca özetle. A1 görevini tanıt, belgedeki ilk karar sorusunu bana sor ve cevabımı bekle. Bu turda komut çalıştırma, dosya oluşturma veya değiştirme, kod yazma, commit ya da push yapma. Sonraki turlarda belgedeki karar akışını izle. Bana ait kararları bana sor, teknik işleri kendin tamamla. Her aşama için yeni bir prompt isteme. Bu oturum yalnızca analiz rolüne ait. Aynı bilgisayarda başka bir rol açık olsa bile onun klasörüne veya branch’ine geçme.
 
 ## Agent için görev kartı
 
 Branch `analiz` · İlerleme ve teslim `teslim/analiz.md` · Push `git push -u origin analiz`
+
+## Çalışma alanı
+
+Üç bilgisayarda dört rol var. Herhangi iki rol aynı kişide olabilir. Bu rolün önerilen klonu `doku-analiz`, beklenen branch `analiz`. Ayrı bir editör penceresi ve sohbet kullan. İlk karar yanıtından sonra, yazmadan önce Git kökünü ve branch’i doğrula. Yanlış klasördeysen veya iki oturum aynı klonu kullanıyorsa dur ve doğru klonun açılmasını iste. Diğer rolün kararlarını, dosyalarını ve gönderim iznini bu göreve taşıma. Sadece kendi teslim notundan devam et.
 
 ## Karar akışı
 
@@ -62,7 +66,7 @@ Branch `analiz` · İlerleme ve teslim `teslim/analiz.md` · Push `git push -u o
 
 ## Ortak çalışma kuralları • sürüm 2
 
-Bu bir okul demosu. Hedef, dört kişinin tek oturumda çalıştırabileceği küçük bir Türkçe mobilya sitesi. Firma adı “Doku Mobilya”. Pazarlama ekibi 3.000 kurgusal yorumda hangi konulardan şikâyet edildiğini görecek. Üç sayfa yeterli. Üyelik, ödeme, sepet, admin sistemi, model eğitimi, harici AI, framework, Docker, yeni servis ve ücretli kaynak ekleme. İlk çalışan sürüme odaklan.
+Bu bir okul demosu. Hedef, ekibin üç bilgisayarda dört rolle tek oturumda çalıştırabileceği küçük bir Türkçe mobilya sitesi. Firma adı “Doku Mobilya”. Pazarlama ekibi 3.000 kurgusal yorumda hangi konulardan şikâyet edildiğini görecek. Üç sayfa yeterli. Üyelik, ödeme, sepet, admin sistemi, model eğitimi, harici AI, framework, Docker, yeni servis ve ücretli kaynak ekleme. İlk çalışan sürüme odaklan.
 
 ### Teknik çalışma • ilk cevap alındıktan sonra
 
