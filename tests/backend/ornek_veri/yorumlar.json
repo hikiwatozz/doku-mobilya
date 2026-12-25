@@ -1,0 +1,6 @@
+[
+  {"id":1,"urun_id":1,"isim":"Deniz K.","yorum":"Koltuk kaliteli ama kargo geç geldi.","puan":4},
+  {"id":2,"urun_id":1,"isim":"Selin A.","yorum":"Koltuk çok rahat ve konforlu, çok beğendik.","puan":5},
+  {"id":3,"urun_id":2,"isim":"Mert T.","yorum":"Montaj zor oldu ve fiyat yüksek geldi.","puan":2},
+  {"id":4,"urun_id":2,"isim":"Ece B.","yorum":"Ürün belirtilen tarihte teslim edildi.","puan":3}
+]
