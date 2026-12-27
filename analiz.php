@@ -7,7 +7,7 @@ require_once __DIR__ . '/lib/sayfa_kontrol.php';
 
 try {
     $pdo = veritabaniBaglantisiAc();
-    $vm = analizVmOlustur($pdo);
+    $vm = analizVmOlustur($pdo, $_GET);
     $sablonYolu = __DIR__ . DIRECTORY_SEPARATOR . 'templates' . DIRECTORY_SEPARATOR . 'analiz.php';
     sablonuYukle($sablonYolu, $vm);
 } catch (RuntimeException $e) {

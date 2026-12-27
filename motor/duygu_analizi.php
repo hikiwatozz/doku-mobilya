@@ -297,7 +297,9 @@ function dokuAnalizHizmetKalitesiMaskele(string $metin): string
  *
  * @return array{duygu: string, kategoriler: list<string>, sikayetler: list<string>}
  */
-function yorumAnalizEt(string $yorum): array
+require_once __DIR__ . '/baglam.php';
+
+function dokuOncekiYorumAnalizEt(string $yorum): array
 {
     $sozluk = dokuAnalizSozlukleriYukle();
     $normalize = dokuAnalizNormalizeEt($yorum, $sozluk);
@@ -364,6 +366,7 @@ function yorumAnalizEt(string $yorum): array
                 }
             }
 
+            $parca = baglamMetni($parca);
             // Deyim düzeltmesi: "kazık gibi sert" fiyat değil konfor/sertlik bildirir.
             $parca = preg_replace('/(?<![\p{L}\p{N}])kazık\s+gibi\s+sert(?![\p{L}\p{N}])/u', 'çok sert', $parca) ?? $parca;
 
@@ -515,6 +518,13 @@ function yorumAnalizEt(string $yorum): array
                 $duyguMaskeli = dokuAnalizMaskele($duyguMaskeli, dokuAnalizDesen($kelime, true), $parcaOlumlu);
             }
 
+            $baglam = baglamSikayeti($parca);
+            if ($baglam !== null) {
+                $parcaKat[] = $baglam;
+                $parcaKat = array_values(array_unique($parcaKat));
+                $parcaOlumsuz = max(1, $parcaOlumsuz);
+                if ($baglam !== 'kalite') $neNeSikayetKat = [$baglam];
+            }
             $toplamOlumlu += $parcaOlumlu;
             $toplamOlumsuz += $parcaOlumsuz;
 
@@ -575,4 +585,12 @@ function yorumAnalizEt(string $yorum): array
         'kategoriler' => $kategoriler,
         'sikayetler' => $sikayetler,
     ];
+}
+
+require_once __DIR__ . '/yargi.php';
+
+/** Metni yargı bazında analiz eder. Dış veri sözleşmesi korunur. */
+function yorumAnalizEt(string $yorum): array
+{
+    return dokuYargiAnalizEt($yorum);
 }
