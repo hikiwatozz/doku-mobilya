@@ -77,6 +77,11 @@ function anasayfaVmOlustur(PDO $pdo, string $firmaDosyaYolu, array &$oturum): ar
 {
     $firma = firmaVerisiniDogrula(jsonDosyasiOku($firmaDosyaYolu));
     $urunler = urunleriGetir($pdo);
+    $puanOzetleri = urunPuanOzetleriniGetir($pdo);
+    foreach ($urunler as &$urun) {
+        $urun['puan_ozeti'] = $puanOzetleri[$urun['id']] ?? ['adet' => 0, 'ortalama' => 0];
+    }
+    unset($urun);
     $yorumlar = sonYorumlariGetir($pdo, DOKU_ANASAYFA_YORUM_LIMIT);
 
     return [
@@ -106,7 +111,9 @@ function yorumlarVmOlustur(PDO $pdo, array $getParametreleri): array
     $hamSayfa = $getParametreleri['sayfa'] ?? 1;
     $istenenSayfa = (is_scalar($hamSayfa) && ctype_digit((string) $hamSayfa)) ? (int) $hamSayfa : 1;
 
-    return yorumlariListele($pdo, $getParametreleri, $istenenSayfa, DOKU_LISTE_SAYFA_BOYUTU);
+    $vm = yorumlariListele($pdo, $getParametreleri, $istenenSayfa, DOKU_LISTE_SAYFA_BOYUTU);
+    $vm['urunler'] = urunleriGetir($pdo);
+    return $vm;
 }
 
 /**
@@ -116,9 +123,10 @@ function yorumlarVmOlustur(PDO $pdo, array $getParametreleri): array
  *   sikayetler:array{kargo:int,kalite:int,montaj:int,fiyat:int,musteri_hizmetleri:int,konfor:int}
  * }
  */
-function analizVmOlustur(PDO $pdo): array
+function analizVmOlustur(PDO $pdo, array $girdi = []): array
 {
-    return analizOzetiGetir($pdo);
+    $id = urunPuanFiltresiNormalizeEt($girdi)['urun'];
+    return panelOzetiniGetir($pdo, $id === '' ? null : (int)$id);
 }
 
 /**

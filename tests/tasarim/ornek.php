@@ -4,13 +4,7 @@ declare(strict_types=1);
 // Yalnız yerel şablon önizlemesi için sabit örnekler.
 function dokuOrnekUrunler(): array
 {
-    $adlar = ['Ada Koltuk', 'Liman Koltuk', 'Kıyı Koltuk', 'Duru Yatak', 'Işık Yatak', 'Rota Yatak', 'Açık Yemek Masası', 'Koru Yemek Masası', 'Sahil Yemek Masası', 'Çizgi Çalışma Masası', 'İlmek Çalışma Masası', 'Yamaç Çalışma Masası'];
-    $kategoriler = ['Oturma Odası', 'Yatak Odası', 'Yemek Odası', 'Çalışma Odası'];
-    $urunler = [];
-    foreach ($adlar as $i => $ad) {
-        $urunler[] = ['id' => $i + 1, 'ad' => $ad, 'kategori' => $kategoriler[intdiv($i, 3)], 'fiyat' => 12990 + $i * 850, 'aciklama' => 'Günlük kullanım için sade tasarım.'];
-    }
-    return $urunler;
+    return json_decode(file_get_contents(dirname(__DIR__, 2) . '/data/urunler.json'), true, 512, JSON_THROW_ON_ERROR);
 }
 
 function dokuOrnekYorumlar(bool $bos = false): array

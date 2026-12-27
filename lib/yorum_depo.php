@@ -104,6 +104,20 @@ function likeDeseniHazirla(string $arama): string
     return '%' . $kacirilan . '%';
 }
 
+/** Liste ve panel için yalnız geçerli ürün ve puan değerlerini kabul eder. */
+function urunPuanFiltresiNormalizeEt(array $girdi): array
+{
+    $sayi = static function (mixed $deger, int $ust): string {
+        if (!is_scalar($deger) || !ctype_digit((string) $deger)) return '';
+        $n = (int) $deger;
+        return $n >= 1 && $n <= $ust ? (string) $n : '';
+    };
+    return [
+        'urun' => $sayi($girdi['urun'] ?? '', DOKU_URUN_ADEDI),
+        'puan' => $sayi($girdi['puan'] ?? '', DOKU_PUAN_MAX),
+    ];
+}
+
 /**
  * Sıfır sonuçta sayfa=1 ve toplam_sayfa=1 döndüren sayfalama hesabı.
  *
@@ -211,6 +225,8 @@ function urunleriGetir(PDO $pdo): array
  *   duygu:string,kategoriler:list<string>,sikayetler:list<string>,tarih:string
  * }>
  */
+const GORUNUR = 'COALESCE((SELECT i.gizli FROM yorum_islemleri i WHERE i.yorum_id=y.id ORDER BY i.id DESC LIMIT 1),0)=0';
+
 function sonYorumlariGetir(PDO $pdo, int $limit = DOKU_ANASAYFA_YORUM_LIMIT): array
 {
     $stmt = $pdo->prepare(
@@ -218,6 +234,7 @@ function sonYorumlariGetir(PDO $pdo, int $limit = DOKU_ANASAYFA_YORUM_LIMIT): ar
                 y.duygu, y.kategoriler, y.sikayetler, y.tarih
          FROM yorumlar y
          INNER JOIN urunler u ON u.id = y.urun_id
+         WHERE ' . GORUNUR . '
          ORDER BY y.id DESC
          LIMIT :limit'
     );
@@ -252,11 +269,24 @@ function yorumlariListele(
     PDO $pdo,
     array $hamFiltre,
     int $istenenSayfa = 1,
-    int $sayfaBoyutu = DOKU_LISTE_SAYFA_BOYUTU
+    int $sayfaBoyutu = DOKU_LISTE_SAYFA_BOYUTU,
+    ?int $urunId = null
 ): array {
-    $filtre = filtreNormalizeEt($hamFiltre);
-    $kosullar = [];
+    $filtre = filtreNormalizeEt($hamFiltre) + urunPuanFiltresiNormalizeEt($hamFiltre);
+    $kosullar = [GORUNUR];
     $parametreler = [];
+    if ($urunId !== null) {
+        $kosullar[] = 'y.urun_id = :uid';
+        $parametreler[':uid'] = $urunId;
+    }
+    if ($urunId === null && $filtre['urun'] !== '') {
+        $kosullar[] = 'y.urun_id = :filtre_urun';
+        $parametreler[':filtre_urun'] = (int) $filtre['urun'];
+    }
+    if ($filtre['puan'] !== '') {
+        $kosullar[] = 'y.puan = :puan';
+        $parametreler[':puan'] = (int) $filtre['puan'];
+    }
 
     if ($filtre['q'] !== '') {
         $kosullar[] = "(y.isim LIKE :q_isim ESCAPE '!' OR y.yorum LIKE :q_yorum ESCAPE '!' OR u.ad LIKE :q_urun ESCAPE '!')";
@@ -334,7 +364,7 @@ function yorumlariListele(
  */
 function analizOzetiGetir(PDO $pdo): array
 {
-    $stmt = $pdo->query('SELECT duygu, sikayetler FROM yorumlar');
+    $stmt = $pdo->query('SELECT duygu, sikayetler FROM yorumlar y WHERE ' . GORUNUR);
     $satirUreteci = (static function (PDOStatement $s): Generator {
         while (($satir = $s->fetch(PDO::FETCH_ASSOC)) !== false) {
             yield $satir;
@@ -342,4 +372,72 @@ function analizOzetiGetir(PDO $pdo): array
     })($stmt);
 
     return analizOzetiHesapla($satirUreteci);
+}
+
+/** Görünür yorumların ürün bazlı puan ortalamasını tek sorguda getirir. */
+function urunPuanOzetleriniGetir(PDO $pdo): array
+{
+    $sorgu = $pdo->query('SELECT y.urun_id, COUNT(*) AS adet, AVG(y.puan) AS ortalama
+        FROM yorumlar y WHERE ' . GORUNUR . ' GROUP BY y.urun_id');
+    $sonuc = [];
+    foreach ($sorgu as $satir) {
+        $sonuc[(int)$satir['urun_id']] = ['adet' => (int)$satir['adet'], 'ortalama' => (float)$satir['ortalama']];
+    }
+    return $sonuc;
+}
+
+/** Kaydedilmiş analizleri bir kez okuyarak panelin tüm ölçülerini hesaplar. */
+function panelOzetiniHesapla(iterable $satirlar, array $urunler, ?int $urunId = null): array
+{
+    $duygular = array_fill_keys(DOKU_DUYGULAR, 0);
+    $sikayetler = array_fill_keys(DOKU_KONULAR, 0);
+    $urunOzetleri = [];
+    foreach ($urunler as $urun) {
+        $urunOzetleri[(int)$urun['id']] = $urun + ['adet' => 0, 'puan_toplami' => 0, 'sikayetli' => 0];
+    }
+    $toplam = $puanToplami = 0;
+    foreach ($satirlar as $satir) {
+        $id = (int)$satir['urun_id'];
+        if ($urunId !== null && $id !== $urunId) continue;
+        $toplam++;
+        $puanToplami += (int)$satir['puan'];
+        if (isset($duygular[$satir['duygu']])) $duygular[$satir['duygu']]++;
+        $konular = jsonListeCoz($satir['sikayetler'] ?? []);
+        foreach ($konular as $konu) $sikayetler[$konu]++;
+        if (isset($urunOzetleri[$id])) {
+            $urunOzetleri[$id]['adet']++;
+            $urunOzetleri[$id]['puan_toplami'] += (int)$satir['puan'];
+            if ($konular !== []) $urunOzetleri[$id]['sikayetli']++;
+        }
+    }
+    foreach ($urunOzetleri as &$urun) {
+        $urun['ortalama'] = $urun['adet'] ? $urun['puan_toplami'] / $urun['adet'] : 0;
+    }
+    unset($urun);
+    $sikayetSirasi = $sikayetler;
+    arsort($sikayetSirasi, SORT_NUMERIC);
+    $siralanan = array_values(array_filter($urunOzetleri, static fn($u) => $u['adet'] > 0));
+    $sikayetSirasiUrun = $siralanan;
+    usort($sikayetSirasiUrun, static fn($a, $b) => ($b['sikayetli'] <=> $a['sikayetli']) ?: ($a['id'] <=> $b['id']));
+    usort($siralanan, static fn($a, $b) => ($b['ortalama'] <=> $a['ortalama']) ?: ($b['adet'] <=> $a['adet']) ?: ($a['id'] <=> $b['id']));
+    return [
+        'toplam' => $toplam, 'ortalama' => $toplam ? $puanToplami / $toplam : 0,
+        'duygular' => $duygular, 'sikayetler' => $sikayetSirasi,
+        'sikayet_sirasi' => array_slice(array_values(array_filter($sikayetSirasiUrun, static fn($u) => $u['sikayetli'] > 0)), 0, 5),
+        'puan_sirasi' => array_slice($siralanan, 0, 5), 'urunler' => $urunler, 'secili_urun' => $urunId,
+    ];
+}
+
+function panelOzetiniGetir(PDO $pdo, ?int $urunId): array
+{
+    $urunler = urunleriGetir($pdo);
+    $sql = 'SELECT y.urun_id, y.puan, y.duygu, y.sikayetler FROM yorumlar y WHERE ' . GORUNUR;
+    if ($urunId !== null) $sql .= ' AND y.urun_id = :id';
+    $stmt = $pdo->prepare($sql);
+    if ($urunId !== null) $stmt->bindValue(':id', $urunId, PDO::PARAM_INT);
+    $stmt->execute();
+    $satirlar = (static function () use ($stmt): Generator {
+        while (($satir = $stmt->fetch(PDO::FETCH_ASSOC)) !== false) yield $satir;
+    })();
+    return panelOzetiniHesapla($satirlar, $urunler, $urunId);
 }

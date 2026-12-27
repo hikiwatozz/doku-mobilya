@@ -79,7 +79,7 @@ try {
         assert.ok(await evaluate(`!!document.querySelector('form[method="post"] input[name="csrf"][type="hidden"]') && document.querySelectorAll('form[method="post"] select[name="urun_id"] option').length === 13 && document.querySelector('textarea[name="yorum"]').maxLength === 500`));
         const images = await evaluate(`Promise.all([...document.images].map(i => fetch(i.src).then(r => r.ok)))`);
         assert.ok(images.every(Boolean), 'Görsel yolu eksik');
-        assert.ok(await evaluate(`[...document.querySelectorAll('.product-image')].every(i => { const r = i.getBoundingClientRect(); return r.height > 0 && Math.abs(r.width / r.height - 1.65) < 0.03; })`), 'Ürün görseli oranı bozuk');
+        assert.ok(await evaluate(`[...document.querySelectorAll('.product-image')].every(i => { const r = i.getBoundingClientRect(); return r.height > 0 && Math.abs(r.width / r.height - 4/3) < 0.03; })`), 'Ürün görseli oranı bozuk');
       }
       if (path.includes('duygu=karisik')) {
         assert.ok(state.reviews > 0);
@@ -90,9 +90,8 @@ try {
         assert.ok(await evaluate(`new URL(document.querySelector('a[rel="prev"]').href).searchParams.get('sayfa') === '1'`));
       }
       if (path === '/analiz.php') {
-        assert.ok(await evaluate(`document.querySelectorAll('.chart-panel').length === 2 && document.querySelectorAll('.chart-row').length === 10`));
-        assert.ok(await evaluate(`[...document.querySelectorAll('.chart-panel:last-child .chart-label')].filter(e => e.textContent.includes('En yüksek')).length === 2`), 'Eşit şikâyet sayıları işaretlenmedi');
-        assert.ok(await evaluate(`Object.entries({'.mood-olumlu':'rgb(46, 170, 96)', '.mood-olumsuz':'rgb(165, 29, 66)', '.mood-notr':'rgb(133, 139, 145)', '.mood-karisik':'rgb(228, 119, 22)', '.complaint-fill':'rgb(57, 136, 196)'}).every(([selector, color]) => { const bars = [...document.querySelectorAll(selector)]; return bars.length > 0 && bars.every(bar => getComputedStyle(bar).backgroundColor === color); })`), 'Analiz çubuğu renkleri uyuşmuyor');
+        assert.ok(await evaluate(`document.querySelectorAll('.stat-card').length === 5 && document.querySelectorAll('.chart-panel').length === 4 && document.querySelectorAll('.chart-row').length === 6 && document.querySelector('.donut')`));
+        assert.ok(await evaluate(`document.querySelectorAll('.chart-legend li').length === 4 && document.querySelector('.top-complaint') && document.querySelector('.insight-panel')`), 'Analiz özeti eksik');
       }
       if (path.includes('ornek=bos') && path.includes('yorumlar')) assert.ok(state.text.includes('yorum bulunamadı'));
       if (path.includes('ornek=bos') && path.includes('analiz')) assert.ok(state.text.includes('Henüz şikâyet yok'));

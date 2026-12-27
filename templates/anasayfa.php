@@ -8,23 +8,32 @@ require __DIR__ . '/parcalar/baslik.php';
 ?>
 <main class="wrap page-main" id="icerik">
   <section class="hero">
-    <p class="eyebrow"><?= dokuTasarimH($markaAdi) ?></p>
-    <h1><?= dokuTasarimH($firma['slogan'] ?? '') ?></h1>
-    <p class="hero-description"><?= dokuTasarimH($firma['tanitim'] ?? '') ?></p>
+    <div class="hero-copy">
+      <p class="eyebrow"><?= dokuTasarimH($markaAdi) ?></p>
+      <h1><?= dokuTasarimH($firma['slogan'] ?? '') ?></h1>
+      <p class="hero-description"><?= dokuTasarimH($firma['tanitim'] ?? '') ?></p>
+      <div class="hero-actions"><a class="button" href="#urun-baslik">Ürünleri keşfet</a><a class="button button-secondary" href="yorumlar.php">Müşteri yorumları</a></div>
+    </div>
+    <?php $kapak = urunGorselBilgisi(['id'=>2, 'kategori'=>'Oturma Odası']); ?>
+    <div class="hero-photo"><img src="<?= dokuTasarimH($kapak['src']) ?>" width="<?= (int)$kapak['width'] ?>" height="<?= (int)$kapak['height'] ?>" alt="Yeşil üçlü kanepe" fetchpriority="high"></div>
   </section>
   <section class="section-block" aria-labelledby="urun-baslik">
     <div class="section-heading"><div><p class="eyebrow">Koleksiyon</p><h2 id="urun-baslik">Ürünler</h2></div></div>
     <div class="product-grid">
       <?php foreach (($vm['urunler'] ?? []) as $urun): ?>
-        <article class="product-card">
-          <img class="product-image" src="assets/images/<?= dokuTasarimH(dokuTasarimGorsel((string) ($urun['kategori'] ?? ''))) ?>" alt="" loading="lazy" width="660" height="400">
+        <?php $gorsel = urunGorselBilgisi($urun, true); ?>
+        <a class="product-card" data-product="<?= (int)$urun['id'] ?>" href="urun.php?id=<?= (int)$urun['id'] ?>">
+          <img class="product-image" src="<?= dokuTasarimH($gorsel['src']) ?>" alt="<?= dokuTasarimH($urun['ad'] . ($gorsel['fotograf'] ? ' ürün fotoğrafı' : ' kategori çizimi')) ?>" loading="lazy" decoding="async" width="<?= (int)$gorsel['width'] ?>" height="<?= (int)$gorsel['height'] ?>">
           <div class="product-body">
             <span class="badge"><?= dokuTasarimH($urun['kategori'] ?? '') ?></span>
             <h3><?= dokuTasarimH($urun['ad'] ?? '') ?></h3>
-            <p class="muted"><?= dokuTasarimH($urun['aciklama'] ?? '') ?></p>
+            <p class="product-rating"><?php $p = $urun['puan_ozeti'] ?? ['adet'=>0,'ortalama'=>0]; ?>
+              <?php if ($p['adet']): ?><span aria-hidden="true">★</span> <?= number_format($p['ortalama'],1,',','.') ?> / 5 · <?= dokuSayi($p['adet']) ?> yorum<?php else: ?>Henüz yorum yok<?php endif; ?>
+            </p>
             <p class="price"><?= number_format((int) ($urun['fiyat'] ?? 0), 0, ',', '.') ?> TL</p>
           </div>
-        </article>
+          <span class="text-link">Ürünü incele →</span>
+        </a>
       <?php endforeach; ?>
     </div>
   </section>
@@ -35,24 +44,6 @@ require __DIR__ . '/parcalar/baslik.php';
       <?php if (empty($vm['yorumlar'])): ?><p class="empty-state">Henüz yorum yok.</p><?php endif; ?>
     </div>
   </section>
-  <section class="section-block form-panel" aria-labelledby="form-baslik">
-    <p class="eyebrow">Geri bildirim</p><h2 id="form-baslik">Yorum ekle</h2>
-    <p class="form-note">Bu bir okul demosudur. Gerçek müşteri bilgileri girmeyin.</p>
-    <?php if (($vm['mesaj'] ?? '') !== ''): ?><p class="notice" role="status"><?= dokuTasarimH($vm['mesaj']) ?></p><?php endif; ?>
-    <form class="form-grid" method="post" action="yorum_ekle.php">
-      <input type="hidden" name="csrf" value="<?= dokuTasarimH($vm['csrf'] ?? '') ?>">
-      <div class="field"><label for="urun-id">Ürün</label><select id="urun-id" name="urun_id" required>
-        <option value="">Ürün seçin</option>
-        <?php foreach (($vm['urunler'] ?? []) as $urun): ?><option value="<?= dokuTasarimH($urun['id'] ?? '') ?>"><?= dokuTasarimH($urun['ad'] ?? '') ?></option><?php endforeach; ?>
-      </select></div>
-      <div class="field"><label for="isim">Görünen ad</label><input id="isim" name="isim" minlength="2" maxlength="50" required autocomplete="off"></div>
-      <div class="field"><label for="puan">Yıldız puanı</label><select id="puan" name="puan" required>
-        <option value="">Puan seçin</option>
-        <?php for ($puan = 1; $puan <= 5; $puan++): ?><option value="<?= $puan ?>"><?= $puan ?> / 5 ★</option><?php endfor; ?>
-      </select></div>
-      <div class="field full-width"><label for="yorum">Yorum</label><textarea id="yorum" name="yorum" rows="5" minlength="3" maxlength="500" required aria-describedby="yorum-yardim"></textarea><small id="yorum-yardim">3–500 karakter.</small></div>
-      <div class="full-width"><button class="button" type="submit">Yorumu gönder</button></div>
-    </form>
-  </section>
+  <?php require __DIR__.'/parcalar/form.php'; ?>
 </main>
 <?php require __DIR__ . '/parcalar/alt.php'; ?>

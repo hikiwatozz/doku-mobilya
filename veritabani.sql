@@ -33,3 +33,14 @@ CREATE TABLE IF NOT EXISTS yorumlar (
     CONSTRAINT chk_yorumlar_puan CHECK (puan BETWEEN 1 AND 5),
     CONSTRAINT chk_yorumlar_duygu CHECK (duygu IN ('olumlu', 'olumsuz', 'notr', 'karisik'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT = 3001;
+
+-- Son işlem geçerlidir. Yorumun özgün metni korunur.
+CREATE TABLE IF NOT EXISTS yorum_islemleri (
+ id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ yorum_id INT UNSIGNED NOT NULL,
+ gizli TINYINT NOT NULL,
+ tarih DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ INDEX ix_islem (yorum_id,id),
+ FOREIGN KEY (yorum_id) REFERENCES yorumlar(id),
+ CHECK (yorum_id > 3000 AND gizli IN (0,1))
+) ENGINE=InnoDB;

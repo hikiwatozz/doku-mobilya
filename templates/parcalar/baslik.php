@@ -3,6 +3,8 @@ $markaAdi = $vm['firma']['ad'] ?? '';
 $sayfaBasligi = match ($aktifSayfa) {
     'yorumlar.php' => 'Yorumlar | ' . $markaAdi,
     'analiz.php' => 'Analiz | ' . $markaAdi,
+    'urun.php' => $vm['urun']['ad'].' | '.$markaAdi,
+    'yonetim.php' => 'Test yorumları | '.$markaAdi,
     default => $markaAdi,
 };
 ?>
@@ -13,6 +15,7 @@ $sayfaBasligi = match ($aktifSayfa) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= dokuTasarimH($sayfaBasligi) ?></title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/arayuz.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>

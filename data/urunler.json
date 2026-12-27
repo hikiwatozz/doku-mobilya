@@ -11,7 +11,7 @@
     "ad": "Üçlü Kanepe",
     "kategori": "Oturma Odası",
     "fiyat": 24990,
-    "aciklama": "Üç kişilik oturumuyla salon için bir seçenek. İnce kolçakları ve yüksek ayakları var."
+    "aciklama": "Üç kişilik oturumuyla salon için bir seçenek. Geniş kolçakları ve yüksek ayakları var."
   },
   {
     "id": 3,
@@ -39,7 +39,7 @@
     "ad": "Şifonyer",
     "kategori": "Yatak Odası",
     "fiyat": 8990,
-    "aciklama": "Dört çekmeceli şifonyerin üst yüzeyi günlük eşyalar için de kullanılabilir. Duvara sabitleme aparatı dahildir."
+    "aciklama": "Altı çekmeceli şifonyerin üst yüzeyi günlük eşyalar için de kullanılabilir. Duvara sabitleme aparatı dahildir."
   },
   {
     "id": 7,
@@ -60,7 +60,7 @@
     "ad": "Konsol",
     "kategori": "Yemek Odası",
     "fiyat": 16990,
-    "aciklama": "Kapaklı bölümleri ve ortada bir çekmecesi var. Servis tabaklarını ve masa örtülerini bir arada tutar."
+    "aciklama": "Kapaklı bölümleri ve üstte iki çekmecesi var. Servis tabaklarını ve masa örtülerini bir arada tutar."
   },
   {
     "id": 10,
