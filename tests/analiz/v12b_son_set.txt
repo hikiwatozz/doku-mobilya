@@ -1,0 +1,182 @@
+# Sabit son değerlendirme. Duygu|konular|şikâyetler|metin
+# O olumlu, N olumsuz, T nötr, X karışık. K kalite, C konfor, G kargo, M montaj, F fiyat, H müşteri hizmetleri.
+@1
+O|C|-|Köşede ayaklarımı uzatınca boynumu da rahatça dayayabiliyorum.
+O|K|-|Taşınırken modülleri ayırdık, bağlantıların hiçbirinde gevşeme görmedim.
+O|F|-|Mağazadaki büyük takımdan vazgeçip bunu aldım, bu paraya değdi.
+O|M|-|Kurulumcu köşenin yönünü tekrar kontrol etti, titiz çalışmasına sevindim.
+N|C|C|Köşedeki oturak dizimin altına kadar gelmiyor, ayaklarım havada kalıyor.
+N|K|K|Birleşim yerinin metal dili yamuldu, parçalar artık birbirinden ayrılıyor.
+N|G|G|Teslimat için izin aldım, iki kez haber vermeden başka güne attılar.
+N|H|H|Çizik için kayıt açtım, yazışmaya üç gündür yanıt alamıyorum.
+T|G|-|Nakliyeci akşam altıda zile bastı.
+T|-|-|Uzun kolu balkon tarafına çevirdik.
+T|M|-|İki parçayı salonda birleştirdik.
+X|C,G|G|Otururken dizlerim rahat ediyor, yalnız taşıma randevusunu iki gün ileri attılar.
+X|K,C|K|Sırtı çok rahat ama birleştirme tokası ilk hafta çatladı.
+X|H,K|K|Kumaşta sökülme oldu, destek hattıysa değişimi aynı gün ayarladı.
+@2
+O|C|-|Pazar kahvaltısından sonra kalkmadan sohbete devam ettik, sırtım hiç yorulmadı.
+O|K|-|Kedinin tırnağı değiyor ama kumaşta aylardır iplik çıkmadı.
+O|F|-|Aynı bütçedeki modellere bakmıştık, buna verdiğimiz tutar içimize sindi.
+O|H|-|Kumaş kodunu karıştırdım, temsilci depodan teyit edip hemen söyledi.
+N|C|C|Kolçağın kenarı dirseğime batıyor, uzun süre oturunca iz bırakıyor.
+N|K|K|Ayakların vidası boşta dönüyor, ne kadar sıksak da tutmuyor.
+N|M|M|Usta ayaklardan birini ters takıp bıraktı, kapıya kadar söküp yeniden taktık.
+N|F|F|Bu kadar sade bir kanepeye istenen rakam bütçemi gereksiz zorladı.
+T|G|-|Kargoyu alt kattaki komşu teslim aldı.
+T|-|-|Üçlü olanı açık renk seçtik.
+T|M|-|Kurulum kâğıdını kutunun içinde bulduk.
+X|K,G|G|Dikişleri düzgün çıkmış, kargo ise söz verilen haftayı geçirdi.
+X|C,K|K|Oturması hoşuma gitti, arka ayak düz zeminde bile sallanıyor.
+X|F,C|F|Oturma derinliği bana uydu ama fiyatına bakınca biraz duraksadım, çok pahalıydı.
+@3
+O|C|-|Kitap okurken dirseklerim tam kolçaklara denk geliyor, omuzlarımı kasmıyorum.
+O|K|-|Kadife gibi duruyor, üç ay kullandık ve tüyleri dökülmedi.
+O|-|-|Salon için tam aradığım parçaymış, gelenler de nereden aldığımı soruyor.
+O|M|-|Kurulumcu gevşek kalmasın diye tabanı tek tek kontrol etti, çok özenliydi.
+N|C|C|Oturak fazla alçak, ayağa kalkarken iki kolumdan güç alıyorum.
+N|K|K|Arka kumaşın dikişi açılmış, iç dolgu görünmeye başladı.
+N|G|G|Depodan çıkmış dediler ama dokuz gün daha beklettiler.
+N|H|H|İade koşulunu sordum, telefondaki kişi sürekli başa sardı ve yardımcı olmadı.
+T|-|-|Berjeri lambanın yanına çevirdik.
+T|G|-|Paketin üzerinde teslim tarihi yazıyordu.
+T|M|-|Dört ayağı da kutudan çıkardım.
+X|C,K|K|Otururken belim destekleniyor, kumaşın alt kenarıysa daha ilk gün söküldü.
+X|G,C|G|Teslimat bir hafta sarktı; berjerde oturup kitap okumak çok keyifli.
+X|H,K|K|Ayak bağlantısı kırık geldi, müşteri hizmetleri sağ olsun yeni parçayı yolladı.
+@4
+O|K|-|Gece yataktan kalkınca çerçeve hiç ses çıkarmıyor, eşim uyanmıyor.
+O|C|-|Başlığına yaslanıp kitap okurken boynumu rahatça dayıyorum.
+O|F|-|Eskisinin tamirine vereceğimizden az tuttu, gayet yerinde bir alışveriş.
+O|H|-|Yatak ölçüsünü sorunca temsilci çizimi gönderdi, çok yardımcı oldu.
+N|K|K|Orta taşıyıcı iki gecede çöktü, yatağın altından tahta parçaları çıktı.
+N|M|M|Montajcı başlığı sabitlemeden gitti, duvara çarpıp duruyor.
+N|G|G|Teslim günü sürekli değişti, yatağı yerde sermek zorunda kaldık.
+N|F|F|Bu ince çerçeveye verdiğim para boşa gitmiş gibi hissediyorum.
+T|-|-|Eski yatağı yeni çerçevenin üzerine koyduk.
+T|M|-|Başlıkla ayaklık ayrı paketlenmişti.
+T|G|-|Nakliye ekibi sabah geldi.
+X|K,C|C|Çerçeve taş gibi sağlam, başlığa dayanıp oturunca sırtım ağrıyor.
+X|M,K|M|Ahşap düzgün işlenmiş, ama kuran ekip ayakları hizalamadı.
+X|G,H|G|Nakliye üç gün gecikti, aradığımızda destek ekibi saatini net söyledi.
+@5
+O|K|-|Sürgülerin üzerinde ağır kapak var, iki aydır rayda en ufak eğilme olmadı.
+O|-|-|Kapak açılınca yatağın önünü kapatmıyor, tam odamıza uydu.
+O|F|-|Bu kadar askılık alanı için fiyatını makul buldum.
+O|M|-|Ekip duvarın eğimini ölçüp dolabı sağlamca sabitledi.
+N|K|K|Sağ sürgü yukarıdan çıkıyor, kapanana kadar elimle tutmam gerekiyor.
+N|C|C|Askılığın önünde eğilerek duruyorum, üst raf başıma çarpıyor.
+N|G|G|Kapak paketi ayrı gönderilmiş, diğer parçalar için dört gün daha bekledim.
+N|H|H|Eksik askılığı iki kez bildirdim, hâlâ kimse geri dönmedi.
+T|-|-|Uzun elbiseleri sol tarafa astık.
+T|M|-|Duvar aparatı kurulumdan sonra takıldı.
+T|G|-|Teslim tutanağını öğlen imzaladım.
+X|K,F|F|Kapaklar sessiz kayıyor, yalnız aynı ölçüdeki dolaplara göre çok pahalı.
+X|C,K|K|İç düzeni bana çok uygun ama arka panel ortadan ayrılmış.
+X|M,H|M|Montaj için iki defa bekledim, temsilci sonunda uygun bir saat ayarladı.
+@6
+O|K|-|Çekmeceyi sonuna kadar açınca bile ray yerinden oynamıyor.
+O|-|-|Takılarım artık birbirine karışmıyor, hazırlanmam çok kolaylaştı.
+O|F|-|İndirimden sonra bu işçiliğe ödediğim tutardan memnunum.
+O|H|-|Kulpun rengini teyit ettirmek istedim, yazdığım gibi yanıtladılar.
+N|K|K|Alt çekmece dolunca rayı eğiliyor, açmak için iki elimle asılıyorum.
+N|M|M|Kurarken kulpları eşit takmamışlar, delikleri yeniden ayarladılar.
+N|G|G|Kutu teslimde delinmişti, şifonyeri beklediğimiz gün de gelmemişti.
+N|F|F|Kaplaması bu kadar inceyken fiyatını hak ettiğini düşünmüyorum.
+T|-|-|Şifonyeri yatakla pencere arasına yerleştirdik.
+T|M|-|Kulpları evde vidaladık.
+T|G|-|Kargo takip mesajı sabah geldi.
+X|K,C|K|Çekmeceleri düzenli kullanmak rahat, üsttekinin kulpuysa elimde kaldı.
+X|H,K|K|Parçayı kırık görünce aradım, temsilci çok ilgilendi ve yenisini istedi.
+X|F,K|K|Fiyatı cebime uygundu ama alt çekmeceyi kapatınca kendi kendine geri açılıyor.
+@7
+O|K|-|Masayı büyütünce ortadaki birleşim hiç oynamıyor, tabaklar sallanmıyor.
+O|-|-|Bayramda on kişi aynı sofraya oturabildik, tam ihtiyacımızı karşıladı.
+O|F|-|İki ayrı masa almak yerine bunu seçmek fiyat açısından çok iyi oldu.
+O|M|-|Usta açılır tablayı ayarladı, şimdi tek elle açılmasına sevindim.
+N|K|K|Ek tabla bir parmak yukarıda kalıyor, bardaklar eğri duruyor.
+N|C|C|Masanın altındaki kiriş dizime çarpıyor, yana kayarak oturuyorum.
+N|G|G|Misafirden önce teslim edeceklerdi, iki hafta sonra getirdiler.
+N|H|H|İade başvurusuna numara verdiler ama sonrasında ulaşabileceğim kimse yoktu.
+T|-|-|Günlük kullanımda masayı kapalı tutuyoruz.
+T|M|-|Ayakları kurulum ekibi taktı.
+T|G|-|Teslim fişine cuma yazıldı.
+X|K,F|F|Tablası beklediğimden sağlam, ama aynı boy masalara göre pahalı buldum.
+X|C,K|K|Yemek yerken rahat oturuyoruz, açma kolu ikinci kullanımda koptu.
+X|M,H|M|Kurulum saati kaçtı, destek ekibi hemen başka bir ekip yönlendirdi.
+@8
+O|C|-|Sırtımdaki boşluğu dolduruyor, masada uzun oturunca belim rahat ediyor.
+O|K|-|Sandalye üstünde sağa sola dönsek de bağlantılar gevşemiyor.
+O|F|-|Dördünü takım alınca tanesi beklediğimden uyguna geldi.
+O|H|-|Ölçülerini sorduk, görevli metreyle oturma yüksekliğini bile ölçtü.
+N|C|C|Oturma yeri dar geliyor, iki dakika sonra yan dönmek zorunda kalıyorum.
+N|K|K|Düz fayans üzerinde ön ayağı havada, sandalye sallanıyor.
+N|M|M|Kurulum sırasında ayak bağlantılarını çapraz vidalamışlar, tekrar sökmek gerekti.
+N|F|F|Dört sandalye için istedikleri fiyat kalitesine göre fazla.
+T|-|-|İkisini mutfağa, ikisini yemek odasına koyduk.
+T|G|-|Sandalyeler iki pakette teslim edildi.
+T|M|-|Ayak vidaları ayrı poşetteydi.
+X|C,G|G|Kargo randevusunu erteledi ama sırt dayanağı tam bana göre.
+X|K,H|K|Bir ayağın ucu kırık çıktı, destek hattı hızlıca parça gönderdi.
+X|C,K|K|Oturak yumuşak ve rahat, yalnız kumaşın kenarı sökülmeye başladı.
+@9
+O|K|-|Kapakların arası eşit, aylardır menteşeler hiç sürtme yapmadı.
+O|-|-|Servis tabaklarını bulmak artık çocuk oyuncağı, hepsi tek yerde.
+O|F|-|Ölçüsüne göre verdiğim para yerini buldu.
+O|M|-|Kurulumda kapağın hizasına baya özen gösterdiler, sonuç çok düzgün.
+N|K|K|Üstteki kulpun yuvası sıyrıldı, tutunca boşa dönüyor.
+N|G|G|Nakliye yanlış sokağa gitmiş, akşama kadar evde bekledik.
+N|H|H|Yüzeydeki hasarı fotoğrafladım, yazdıklarıma cevap gelmedi.
+N|F|F|Bu yüzey için istenen para gerçekten çok fazla.
+T|-|-|Alt bölüme büyük tabakları dizdik.
+T|M|-|Konsolu duvara ekip sabitledi.
+T|G|-|Paketleri öğleden önce teslim aldım.
+X|K,F|K|Fiyatı hesaplıydı ama kaplaması bir haftada kalktı.
+X|K,G|G|Teslimat geç kaldı, gelen konsolun rayları gayet düzgün çalışıyor.
+X|M,K|K|Montaj ekibi dakikti, ama kapak köşesinde çatlak çıktı.
+@10
+O|C|-|Ekranı karşıma alınca omuzlarımı kaldırmadan klavyeye uzanıyorum, çok rahat.
+O|K|-|Üstüne iki ekran koydum, tabla hâlâ dümdüz duruyor.
+O|F|-|Bu genişlikte bir çalışma masası için ödediğim tutara değer.
+O|-|-|Defterle bilgisayarı yan yana kullanabilmek işimi epey kolaylaştırdı.
+N|K|K|Yazı yazarken masa titriyor, ayak bağlantısını tekrar sıkmak gerekiyor.
+N|C|C|Tabla bana yüksek geldi, çalışırken omuzlarım ağrıyor.
+N|G|G|İş başlangıcına yetişmedi, on iki gün gecikince mutfak masasında çalıştım.
+N|M|M|Kurulumcu kablo geçişini kapıya çevirmiş, masayı söküp çevirmek zorunda kaldık.
+T|-|-|Monitörü sağ köşeye yerleştirdim.
+T|M|-|Ayakları montaj sırasında taktılar.
+T|G|-|Masa salı sabahı teslim edildi.
+X|C,K|K|Yüksekliği bana çok uydu ama kenar bandı ilk günde ayrıldı.
+X|F,C|F|Tabla başında çalışmak rahat, yalnız fiyatı bütçemi aştı.
+X|H,K|K|Ayaklardan biri sallanıyor, destek temsilcisi hemen servis ayarladı.
+@11
+O|K|-|Ansiklopedileri üst rafa koydum, üç aydır rafın ortası esnemedi.
+O|-|-|Aradığım kitabı bulmak için artık bütün kutuları açmıyorum, çok işe yarıyor.
+O|F|-|İki raf daha yaptırmaktan ucuza geldi, alışverişten memnunum.
+O|M|-|Sabitleme aparatını takarken çok dikkatli davrandılar, içim rahat etti.
+N|K|K|Alt rafın pimleri yerinden çıkıyor, kitapları koyunca raf düşüyor.
+N|M|M|Duvara sabitlemeden bıraktılar, yeniden ekip çağırdım.
+N|G|G|Kargo bir hafta sarkınca kitap kutuları koridorda kaldı.
+N|H|H|Eksik vida için yazdım, iki farklı temsilci de kaydı bulamadı.
+T|-|-|Romanları yazar adına göre sıraladım.
+T|M|-|Duvar aparatı için dübel taktık.
+T|G|-|Teslim sırasında evdeydim.
+X|K,M|M|Raflar yükü iyi taşıyor ama kurulum ekibi kitaplığı eğri monte etti.
+X|G,H|G|Teslimat gecikti, müşteri hizmetleri en azından her gün bilgi verdi.
+X|F,K|F|Malzeme sağlam duruyor, fakat fiyatı benzerlerinin çok üstünde.
+@12
+O|C|-|Bel desteği tam boşluğuma geliyor, akşam olunca eskisi kadar tutulmuyorum.
+O|K|-|Yükseklik kolunu gün boyu kullanıyorum, amortisör aşağı inmiyor.
+O|F|-|Çalışma koltuğuna ayırdığım bütçenin karşılığını aldım.
+O|H|-|Ayarı bulamayınca aradım, görevli tarif edip denememi bekledi.
+N|C|C|Kolçaklar dar, klavyeye uzanırken dirseklerimi sıkıştırıyor.
+N|K|K|Oturdukça yükseklik düşüyor, her yarım saatte kolu çekiyorum.
+N|M|M|Tekerleklerden ikisini takmamışlar, montaj randevusunu tekrar aldım.
+N|F|F|İndirim var diye aldım, meğer bu malzemeye hâlâ çok para vermişim.
+T|-|-|Sandalyeyi pencereye yakın masada kullanıyorum.
+T|M|-|Tekerlekleri kutudan çıkarıp taktık.
+T|G|-|Kargo akşamüstü kapıya geldi.
+X|C,K|K|Bel desteği rahat ama tekerlerden biri dönmeyip sürükleniyor.
+X|G,C|G|On gün teslim bekledim, şimdi uzun süre oturunca sırtım yorulmuyor.
+X|H,K|K|Koltuk mekanizması ses yapmaya başladı, destek ekibi hemen kayıt açtı.

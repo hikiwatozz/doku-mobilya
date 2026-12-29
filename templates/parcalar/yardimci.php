@@ -91,22 +91,46 @@ function dokuTasarimYorum(array $yorum): void
     <?php
 }
 
-function dokuTasarimSayfaUrl(array $filtre, int $sayfa): string
+function dokuFiltreUrl(string $sayfa, array $parametreler): string
 {
-    return 'yorumlar.php?' . http_build_query(array_intersect_key($filtre, array_flip(['q','duygu','konu','urun','puan']))
-        + ['sayfa' => $sayfa], '', '&', PHP_QUERY_RFC3986);
+    $sorgu = http_build_query(array_filter($parametreler, static fn($v): bool => $v !== '' && $v !== []),
+        '', '&', PHP_QUERY_RFC3986);
+    return $sayfa . ($sorgu !== '' ? '?' . $sorgu : '');
+}
+
+function dokuGizliGetAlanlari(array $parametreler, string $ust = ''): void
+{
+    foreach ($parametreler as $anahtar => $deger) {
+        $ad = $ust === '' ? $anahtar : $ust . '[' . $anahtar . ']';
+        if (is_array($deger)) {
+            dokuGizliGetAlanlari($deger, $ad);
+        } else {
+            echo '<input type="hidden" name="' . dokuTasarimH($ad) . '" value="' . dokuTasarimH($deger) . '">';
+        }
+    }
+}
+
+function dokuTasarimSayfaUrl(array $filtre, int $sayfa, array $donus = []): string
+{
+    $alanlar = ['q', 'duygu', 'konu', 'urun', 'puan', 'urun_kategori', 'sikayet', 'sikayetli', 'sirala'];
+    return dokuFiltreUrl('yorumlar.php', array_intersect_key($filtre, array_flip($alanlar))
+        + ['sayfa' => $sayfa] + ($donus !== [] ? ['analiz' => $donus] : []));
 }
 
 /** Ürün fotoğrafını ve gerçek piksel ölçülerini göreli yoluyla döndürür. */
 function urunGorselBilgisi(array $urun, bool $kart = false): array
 {
-    $kok = dirname(__DIR__, 2) . '/assets/images/';
-    $id = (int) ($urun['id'] ?? 0);
+    // SCRIPT_FILENAME, istek URL'si yerine web sunucusunun çalıştırdığı fiziksel giriş dosyasıdır.
+    $giris = $_SERVER['SCRIPT_FILENAME'] ?? '';
+    $kok = defined('DOKU_WEB_DIZINI') ? DOKU_WEB_DIZINI
+        : (PHP_SAPI !== 'cli' && $giris !== '' ? dirname($giris) : dirname(__DIR__, 2));
+    $kok = rtrim($kok, '/\\') . '/assets/images/';
+    $id = filter_var($urun['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 12]]);
     $adaylar = $kart ? ["urunler/{$id}-card.webp", "urunler/{$id}.webp"] : ["urunler/{$id}.webp"];
     foreach ($adaylar as $dosya) {
-        if ($id < 1 || !is_file($kok . $dosya)) continue;
+        if ($id === false || !is_file($kok . $dosya)) continue;
         $olcu = @getimagesize($kok . $dosya);
-        if ($olcu !== false) {
+        if ($olcu !== false && $olcu[2] === IMAGETYPE_WEBP) {
             return ['src' => 'assets/images/' . $dosya, 'width' => $olcu[0], 'height' => $olcu[1], 'fotograf' => true];
         }
     }

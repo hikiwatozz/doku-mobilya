@@ -246,6 +246,22 @@ function dokuAnalizKelimeEsle(string $metin, array $harita): string
  */
 function dokuAnalizDesen(string $ifade, bool $ekIzinli): string
 {
+    static $onbellek = [];
+    $anahtar = ($ekIzinli ? '1:' : '0:') . $ifade;
+    return $onbellek[$anahtar] ??= dokuAnalizDesenUret($ifade, $ekIzinli);
+}
+
+/** Ön eleme deseni yalnız olası kökleri arar, kesin eşleşmeyi değiştirmez. */
+function dokuAnalizOnDeseni(array $terimler): string
+{
+    if ($terimler === []) return '~(?!)~u';
+    return '~(?<![\p{L}\p{N}])(?:' . implode('|', array_map(
+        static fn(string $t): string => preg_quote($t, '~'), $terimler
+    )) . ')~u';
+}
+
+function dokuAnalizDesenUret(string $ifade, bool $ekIzinli): string
+{
     $kacisli = preg_quote($ifade, '/');
     if (!$ekIzinli || str_contains($ifade, ' ')) {
         return '/(?<![\p{L}\p{N}])' . $kacisli . '(?![\p{L}\p{N}])/u';
@@ -302,6 +318,13 @@ require_once __DIR__ . '/baglam.php';
 function dokuOncekiYorumAnalizEt(string $yorum): array
 {
     $sozluk = dokuAnalizSozlukleriYukle();
+    static $onDesenler = null;
+    if ($onDesenler === null) {
+        $onDesenler = [];
+        foreach ($sozluk['kategoriler'] as $kat => $terimler) $onDesenler['kat'][$kat] = dokuAnalizOnDeseni($terimler);
+        foreach (['agir_olumsuz_ifadeler','olumsuz_ifadeler','olumlu_ifadeler','notr_ifadeler',
+            'olumsuz_kelimeler','olumlu_kelimeler'] as $alan) $onDesenler[$alan] = dokuAnalizOnDeseni($sozluk[$alan]);
+    }
     $normalize = dokuAnalizNormalizeEt($yorum, $sozluk);
 
     if ($normalize === '') {
@@ -360,7 +383,7 @@ function dokuOncekiYorumAnalizEt(string $yorum): array
             }
 
             // Şiddetli fiziksel / kullanılamazlık ifadelerini kontrol et (dar istisna).
-            foreach ($sozluk['agir_olumsuz_ifadeler'] as $agirIfade) {
+            foreach (preg_match($onDesenler['agir_olumsuz_ifadeler'], $parca) ? $sozluk['agir_olumsuz_ifadeler'] : [] as $agirIfade) {
                 if (preg_match(dokuAnalizDesen($agirIfade, false), $parca) === 1) {
                     $agirOlumsuzVar = true;
                 }
@@ -380,6 +403,7 @@ function dokuOncekiYorumAnalizEt(string $yorum): array
                 if ($kat === 'fiyat') {
                     $katMaskeli = preg_replace('/(?<![\p{L}\p{N}])ucuz\s+(?:duruyor|görünüyor|durmuş)(?![\p{L}\p{N}])/u', '             ', $katMaskeli) ?? $katMaskeli;
                 }
+                if (!preg_match($onDesenler['kat'][$kat], $katMaskeli)) continue;
                 $bulundu = 0;
                 foreach ($terimler as $terim) {
                     $desen = dokuAnalizDesen($terim, true);
@@ -455,13 +479,13 @@ function dokuOncekiYorumAnalizEt(string $yorum): array
                 $duyguMaskeli
             ) ?? $duyguMaskeli;
 
-            foreach ($sozluk['olumsuz_ifadeler'] as $ifade) {
+            foreach (preg_match($onDesenler['olumsuz_ifadeler'], $duyguMaskeli) ? $sozluk['olumsuz_ifadeler'] : [] as $ifade) {
                 $duyguMaskeli = dokuAnalizMaskele($duyguMaskeli, dokuAnalizDesen($ifade, false), $parcaOlumsuz);
             }
-            foreach ($sozluk['olumlu_ifadeler'] as $ifade) {
+            foreach (preg_match($onDesenler['olumlu_ifadeler'], $duyguMaskeli) ? $sozluk['olumlu_ifadeler'] : [] as $ifade) {
                 $duyguMaskeli = dokuAnalizMaskele($duyguMaskeli, dokuAnalizDesen($ifade, false), $parcaOlumlu);
             }
-            foreach ($sozluk['notr_ifadeler'] as $ifade) {
+            foreach (preg_match($onDesenler['notr_ifadeler'], $duyguMaskeli) ? $sozluk['notr_ifadeler'] : [] as $ifade) {
                 $yokSay = 0;
                 $duyguMaskeli = dokuAnalizMaskele($duyguMaskeli, dokuAnalizDesen($ifade, false), $yokSay);
             }
@@ -510,11 +534,11 @@ function dokuOncekiYorumAnalizEt(string $yorum): array
             ) ?? $duyguMaskeli;
 
             // Tekil olumsuz kelimeler (kalitesiz -> kalite/kaliteli'den önce maskelenir).
-            foreach ($sozluk['olumsuz_kelimeler'] as $kelime) {
+            foreach (preg_match($onDesenler['olumsuz_kelimeler'], $duyguMaskeli) ? $sozluk['olumsuz_kelimeler'] : [] as $kelime) {
                 $duyguMaskeli = dokuAnalizMaskele($duyguMaskeli, dokuAnalizDesen($kelime, true), $parcaOlumsuz);
             }
             // Tekil olumlu kelimeler.
-            foreach ($sozluk['olumlu_kelimeler'] as $kelime) {
+            foreach (preg_match($onDesenler['olumlu_kelimeler'], $duyguMaskeli) ? $sozluk['olumlu_kelimeler'] : [] as $kelime) {
                 $duyguMaskeli = dokuAnalizMaskele($duyguMaskeli, dokuAnalizDesen($kelime, true), $parcaOlumlu);
             }
 
@@ -588,9 +612,10 @@ function dokuOncekiYorumAnalizEt(string $yorum): array
 }
 
 require_once __DIR__ . '/yargi.php';
+require_once __DIR__ . '/dil.php';
 
 /** Metni yargı bazında analiz eder. Dış veri sözleşmesi korunur. */
 function yorumAnalizEt(string $yorum): array
 {
-    return dokuYargiAnalizEt($yorum);
+    return dokuDilAnalizEt($yorum);
 }

@@ -18,9 +18,9 @@ try {
     $vm['urun'] = $urun;
     $vm['csrf'] = csrfTokenAl($_SESSION);
     $vm['mesaj'] = flashMesajAl($_SESSION);
-    $vm['form_verisi'] = $_SESSION['yorum_form'] ?? [];
-    $vm['form_hatasi'] = isset($_SESSION['yorum_form']);
-    unset($_SESSION['yorum_form']);
+    $taslak = yorumFormTaslaginiAl($_SESSION, $id);
+    $vm['form_verisi'] = $taslak ?? [];
+    $vm['form_hatasi'] = $taslak !== null;
     sablonuYukle(__DIR__.'/templates/urun.php',$vm);
 } catch (Throwable) {
     guvenliHataYaniti('Ürün bilgileri alınamadı.',500);

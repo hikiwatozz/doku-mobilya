@@ -249,6 +249,81 @@ function sonYorumlariGetir(PDO $pdo, int $limit = DOKU_ANASAYFA_YORUM_LIMIT): ar
     return $sonuc;
 }
 
+const DOKU_YORUM_SIRALAMALARI = [
+    '' => 'y.tarih DESC, y.id DESC',
+    'eski' => 'y.tarih ASC, y.id ASC',
+    'puan_yuksek' => 'y.puan DESC, y.tarih DESC, y.id DESC',
+    'puan_dusuk' => 'y.puan ASC, y.tarih DESC, y.id DESC',
+];
+const DOKU_PANEL_FILTRE_ALANLARI = ['urun', 'urun_kategori', 'duygu', 'puan', 'sikayet'];
+
+/** İki sayfada ortak olan filtreleri kanonik GET değerlerine dönüştürür. */
+function kayitliYorumFiltreleri(array $girdi): array
+{
+    $kategori = $girdi['urun_kategori'] ?? null;
+    $sikayet = $girdi['sikayet'] ?? null;
+    $siralama = $girdi['sirala'] ?? null;
+    return filtreNormalizeEt($girdi) + urunPuanFiltresiNormalizeEt($girdi) + [
+        'urun_kategori' => is_string($kategori) && in_array($kategori, DOKU_URUN_KATEGORI_GRUPLARI, true) ? $kategori : '',
+        'sikayet' => is_string($sikayet) && in_array($sikayet, DOKU_KONULAR, true) ? $sikayet : '',
+        'sikayetli' => ($girdi['sikayetli'] ?? '') === '1' ? '1' : '',
+        'sirala' => is_string($siralama) && isset(DOKU_YORUM_SIRALAMALARI[$siralama]) ? $siralama : '',
+    ];
+}
+
+function panelYorumFiltreleri(array $girdi): array
+{
+    return kayitliYorumFiltreleri(array_intersect_key($girdi, array_flip(DOKU_PANEL_FILTRE_ALANLARI)));
+}
+
+/** Yalnız sabit sütun adlarıyla çağrılır. Geçersiz geçmiş JSON, boş liste sayılır. */
+function yorumJsonDizisiSql(string $sutun): string
+{
+    return "CASE WHEN JSON_VALID($sutun) THEN
+        CASE WHEN JSON_TYPE($sutun) = 'ARRAY' THEN $sutun ELSE '[]' END ELSE '[]' END";
+}
+
+/** Bilinen en az bir şikâyet etiketi, 10B toplamlarıyla aynı anlamdadır. */
+function yorumSikayetKanitiSql(): string
+{
+    $liste = yorumJsonDizisiSql('y.sikayetler');
+    $kosullar = array_map(static fn(string $kod): string =>
+        "JSON_CONTAINS($liste, '" . json_encode($kod, JSON_THROW_ON_ERROR) . "')", DOKU_KONULAR);
+    return '(' . implode(' OR ', $kosullar) . ')';
+}
+
+/** Panel ve yorum listesinin görünürlük ve kapsam koşullarını tek yerde tutar. */
+function yorumFiltreKosullari(array $filtre, ?int $urunId = null): array
+{
+    $kosullar = [GORUNUR];
+    $parametreler = [];
+    $alanlar = ['urun' => 'y.urun_id', 'puan' => 'y.puan', 'duygu' => 'y.duygu', 'urun_kategori' => 'u.kategori'];
+    if ($urunId !== null) {
+        $filtre['urun'] = $urunId;
+    }
+    foreach ($alanlar as $alan => $sutun) {
+        if ($filtre[$alan] !== '') {
+            $kosullar[] = "$sutun = :$alan";
+            $parametreler[$alan] = $filtre[$alan];
+        }
+    }
+    if ($filtre['q'] !== '') {
+        $kosullar[] = "(y.isim LIKE :q_isim ESCAPE '!' OR y.yorum LIKE :q_yorum ESCAPE '!' OR u.ad LIKE :q_urun ESCAPE '!')";
+        $desen = likeDeseniHazirla($filtre['q']);
+        $parametreler += ['q_isim' => $desen, 'q_yorum' => $desen, 'q_urun' => $desen];
+    }
+    foreach (['konu' => 'y.kategoriler', 'sikayet' => 'y.sikayetler'] as $alan => $sutun) {
+        if ($filtre[$alan] !== '') {
+            $kosullar[] = 'JSON_CONTAINS(' . yorumJsonDizisiSql($sutun) . ", :$alan)";
+            $parametreler[$alan] = json_encode($filtre[$alan], JSON_THROW_ON_ERROR);
+        }
+    }
+    if ($filtre['sikayetli'] === '1' && $filtre['sikayet'] === '') {
+        $kosullar[] = yorumSikayetKanitiSql();
+    }
+    return [$kosullar, $parametreler];
+}
+
 /**
  * Filtreli ve sayfalı yorum listesini döndürür.
  * Konu filtresi tüm bahsedilen konuları (kategoriler) tarar ve sayfalama öncesinde uygulanır.
@@ -272,41 +347,9 @@ function yorumlariListele(
     int $sayfaBoyutu = DOKU_LISTE_SAYFA_BOYUTU,
     ?int $urunId = null
 ): array {
-    $filtre = filtreNormalizeEt($hamFiltre) + urunPuanFiltresiNormalizeEt($hamFiltre);
-    $kosullar = [GORUNUR];
-    $parametreler = [];
-    if ($urunId !== null) {
-        $kosullar[] = 'y.urun_id = :uid';
-        $parametreler[':uid'] = $urunId;
-    }
-    if ($urunId === null && $filtre['urun'] !== '') {
-        $kosullar[] = 'y.urun_id = :filtre_urun';
-        $parametreler[':filtre_urun'] = (int) $filtre['urun'];
-    }
-    if ($filtre['puan'] !== '') {
-        $kosullar[] = 'y.puan = :puan';
-        $parametreler[':puan'] = (int) $filtre['puan'];
-    }
-
-    if ($filtre['q'] !== '') {
-        $kosullar[] = "(y.isim LIKE :q_isim ESCAPE '!' OR y.yorum LIKE :q_yorum ESCAPE '!' OR u.ad LIKE :q_urun ESCAPE '!')";
-        $desen = likeDeseniHazirla($filtre['q']);
-        $parametreler[':q_isim'] = $desen;
-        $parametreler[':q_yorum'] = $desen;
-        $parametreler[':q_urun'] = $desen;
-    }
-
-    if ($filtre['duygu'] !== '') {
-        $kosullar[] = 'y.duygu = :duygu';
-        $parametreler[':duygu'] = $filtre['duygu'];
-    }
-
-    if ($filtre['konu'] !== '') {
-        $kosullar[] = 'JSON_VALID(y.kategoriler) AND JSON_CONTAINS(y.kategoriler, :konu_json)';
-        $parametreler[':konu_json'] = json_encode($filtre['konu'], JSON_THROW_ON_ERROR);
-    }
-
-    $where = $kosullar === [] ? '' : (' WHERE ' . implode(' AND ', $kosullar));
+    $filtre = kayitliYorumFiltreleri($hamFiltre);
+    [$kosullar, $parametreler] = yorumFiltreKosullari($filtre, $urunId);
+    $where = ' WHERE ' . implode(' AND ', $kosullar);
 
     $sayimSql = 'SELECT COUNT(*) FROM yorumlar y INNER JOIN urunler u ON u.id = y.urun_id' . $where;
     $sayimStmt = $pdo->prepare($sayimSql);
@@ -324,12 +367,14 @@ function yorumlariListele(
         ];
     }
 
+    $siralama = $urunId !== null && $filtre['sirala'] === ''
+        ? 'y.id DESC' : DOKU_YORUM_SIRALAMALARI[$filtre['sirala']];
     $listeSql = 'SELECT y.id, y.urun_id, u.ad AS urun_adi, y.isim, y.yorum, y.puan,
                         y.duygu, y.kategoriler, y.sikayetler, y.tarih
                  FROM yorumlar y
                  INNER JOIN urunler u ON u.id = y.urun_id'
         . $where
-        . ' ORDER BY y.id DESC LIMIT :limit OFFSET :offset';
+        . ' ORDER BY ' . $siralama . ' LIMIT :limit OFFSET :offset';
 
     $listeStmt = $pdo->prepare($listeSql);
     foreach ($parametreler as $anahtar => $deger) {
@@ -386,58 +431,166 @@ function urunPuanOzetleriniGetir(PDO $pdo): array
     return $sonuc;
 }
 
-/** Kaydedilmiş analizleri bir kez okuyarak panelin tüm ölçülerini hesaplar. */
+/** SQL ve mevcut satır tabanlı çağıranlar için ortak ürün özeti. */
+function panelUrunOlculeri(): array
+{
+    return [
+        'adet' => 0, 'puan_toplami' => 0, 'sikayetli' => 0,
+        'duygular' => array_fill_keys(DOKU_DUYGULAR, 0),
+        'sikayetler' => array_fill_keys(DOKU_KONULAR, 0),
+    ];
+}
+
 function panelOzetiniHesapla(iterable $satirlar, array $urunler, ?int $urunId = null): array
 {
-    $duygular = array_fill_keys(DOKU_DUYGULAR, 0);
-    $sikayetler = array_fill_keys(DOKU_KONULAR, 0);
-    $urunOzetleri = [];
-    foreach ($urunler as $urun) {
-        $urunOzetleri[(int)$urun['id']] = $urun + ['adet' => 0, 'puan_toplami' => 0, 'sikayetli' => 0];
-    }
-    $toplam = $puanToplami = 0;
+    $olculer = [];
     foreach ($satirlar as $satir) {
-        $id = (int)$satir['urun_id'];
-        if ($urunId !== null && $id !== $urunId) continue;
-        $toplam++;
-        $puanToplami += (int)$satir['puan'];
-        if (isset($duygular[$satir['duygu']])) $duygular[$satir['duygu']]++;
+        $id = (int) $satir['urun_id'];
+        if ($urunId !== null && $id !== $urunId) {
+            continue;
+        }
+        $olculer[$id] ??= panelUrunOlculeri();
+        $olcu = &$olculer[$id];
+        $olcu['adet']++;
+        $olcu['puan_toplami'] += (int) $satir['puan'];
+        if (isset($olcu['duygular'][$satir['duygu']])) {
+            $olcu['duygular'][$satir['duygu']]++;
+        }
         $konular = jsonListeCoz($satir['sikayetler'] ?? []);
-        foreach ($konular as $konu) $sikayetler[$konu]++;
-        if (isset($urunOzetleri[$id])) {
-            $urunOzetleri[$id]['adet']++;
-            $urunOzetleri[$id]['puan_toplami'] += (int)$satir['puan'];
-            if ($konular !== []) $urunOzetleri[$id]['sikayetli']++;
+        $olcu['sikayetli'] += (int) ($konular !== []);
+        foreach ($konular as $konu) {
+            $olcu['sikayetler'][$konu]++;
+        }
+        unset($olcu);
+    }
+    return panelOlculeriniBirlestir($olculer, $urunler, $urunId);
+}
+
+function panelOlculeriniBirlestir(array $olculer, array $urunler, ?int $urunId): array
+{
+    $genel = panelUrunOlculeri();
+    foreach ($olculer as $olcu) {
+        foreach (['adet', 'puan_toplami', 'sikayetli'] as $alan) {
+            $genel[$alan] += $olcu[$alan];
+        }
+        foreach (['duygular', 'sikayetler'] as $alan) {
+            foreach ($olcu[$alan] as $kod => $adet) {
+                $genel[$alan][$kod] += $adet;
+            }
         }
     }
-    foreach ($urunOzetleri as &$urun) {
-        $urun['ortalama'] = $urun['adet'] ? $urun['puan_toplami'] / $urun['adet'] : 0;
+
+    $siralanan = [];
+    foreach ($urunler as $urun) {
+        $olcu = $olculer[$urun['id']] ?? null;
+        if ($olcu !== null && $olcu['adet'] > 0) {
+            $siralanan[] = $urun + $olcu + ['ortalama' => $olcu['puan_toplami'] / $olcu['adet']];
+        }
     }
-    unset($urun);
-    $sikayetSirasi = $sikayetler;
-    arsort($sikayetSirasi, SORT_NUMERIC);
-    $siralanan = array_values(array_filter($urunOzetleri, static fn($u) => $u['adet'] > 0));
-    $sikayetSirasiUrun = $siralanan;
-    usort($sikayetSirasiUrun, static fn($a, $b) => ($b['sikayetli'] <=> $a['sikayetli']) ?: ($a['id'] <=> $b['id']));
-    usort($siralanan, static fn($a, $b) => ($b['ortalama'] <=> $a['ortalama']) ?: ($b['adet'] <=> $a['adet']) ?: ($a['id'] <=> $b['id']));
+    $sikayetSirasi = array_values(array_filter($siralanan, static fn(array $u): bool => $u['sikayetli'] > 0));
+    usort($sikayetSirasi, static fn(array $a, array $b): int => ($b['sikayetli'] <=> $a['sikayetli']) ?: ($a['id'] <=> $b['id']));
+    usort($siralanan, static fn(array $a, array $b): int =>
+        ($b['puan_toplami'] * $a['adet'] <=> $a['puan_toplami'] * $b['adet'])
+        ?: ($b['adet'] <=> $a['adet']) ?: ($a['id'] <=> $b['id']));
+    arsort($genel['sikayetler'], SORT_NUMERIC);
     return [
-        'toplam' => $toplam, 'ortalama' => $toplam ? $puanToplami / $toplam : 0,
-        'duygular' => $duygular, 'sikayetler' => $sikayetSirasi,
-        'sikayet_sirasi' => array_slice(array_values(array_filter($sikayetSirasiUrun, static fn($u) => $u['sikayetli'] > 0)), 0, 5),
+        'toplam' => $genel['adet'], 'ortalama' => $genel['adet'] ? $genel['puan_toplami'] / $genel['adet'] : 0,
+        'duygular' => $genel['duygular'], 'sikayetler' => $genel['sikayetler'], 'sikayetli' => $genel['sikayetli'],
+        'sikayet_sirasi' => array_slice($sikayetSirasi, 0, 5),
         'puan_sirasi' => array_slice($siralanan, 0, 5), 'urunler' => $urunler, 'secili_urun' => $urunId,
     ];
 }
 
-function panelOzetiniGetir(PDO $pdo, ?int $urunId): array
+/** PHP'ye yorum satırları yerine en fazla ürün sayısı kadar toplulaştırılmış satır taşır. */
+function panelUrunOlculeriniGetir(PDO $pdo, array $filtre, array $karsilastirma = []): array
 {
+    [$kosullar, $parametreler] = yorumFiltreKosullari($filtre);
+    if ($karsilastirma !== []) {
+        $yerler = [];
+        foreach ($karsilastirma as $i => $id) {
+            $yerler[] = ':karsilastir_' . $i;
+            $parametreler['karsilastir_' . $i] = $id;
+        }
+        $kosullar[] = 'y.urun_id IN (' . implode(', ', $yerler) . ')';
+    }
+
+    $sikayetSutunu = yorumJsonDizisiSql('y.sikayetler');
+    $icAlanlar = $sikayetAlanlari = $disAlanlar = [];
+    foreach (DOKU_KONULAR as $kod) {
+        $alan = 's_' . $kod;
+        $icAlanlar[] = "JSON_CONTAINS($sikayetSutunu, :$alan) AS $alan";
+        $parametreler[$alan] = json_encode($kod, JSON_THROW_ON_ERROR);
+        $sikayetAlanlari[] = $alan;
+        $disAlanlar[] = "SUM($alan) AS $alan";
+    }
+    foreach (DOKU_DUYGULAR as $kod) {
+        $disAlanlar[] = "SUM(duygu = :d_$kod) AS d_$kod";
+        $parametreler['d_' . $kod] = $kod;
+    }
+    $disAlanlar[] = 'SUM(' . implode(' OR ', $sikayetAlanlari) . ') AS sikayetli';
+    $sql = 'SELECT urun_id, COUNT(*) AS adet, SUM(puan) AS puan_toplami, ' . implode(', ', $disAlanlar)
+        . ' FROM (SELECT y.urun_id,y.puan,y.duygu,' . implode(', ', $icAlanlar)
+        . ' FROM yorumlar y JOIN urunler u ON u.id=y.urun_id WHERE ' . implode(' AND ', $kosullar)
+        . ') AS kapsam GROUP BY urun_id';
+    $sorgu = $pdo->prepare($sql);
+    $sorgu->execute($parametreler);
+
+    $olculer = [];
+    while ($satir = $sorgu->fetch(PDO::FETCH_ASSOC)) {
+        $olcu = ['adet' => (int) $satir['adet'], 'puan_toplami' => (int) $satir['puan_toplami'],
+            'sikayetli' => (int) $satir['sikayetli'], 'duygular' => [], 'sikayetler' => []];
+        foreach (DOKU_DUYGULAR as $kod) {
+            $olcu['duygular'][$kod] = (int) $satir['d_' . $kod];
+        }
+        foreach (DOKU_KONULAR as $kod) {
+            $olcu['sikayetler'][$kod] = (int) $satir['s_' . $kod];
+        }
+        $olculer[(int) $satir['urun_id']] = $olcu;
+    }
+    return $olculer;
+}
+
+function panelOzetiniGetir(PDO $pdo, ?int $urunId, array $girdi = []): array
+{
+    $filtre = panelYorumFiltreleri($girdi);
+    if ($urunId !== null) {
+        $filtre['urun'] = (string) $urunId;
+    }
     $urunler = urunleriGetir($pdo);
-    $sql = 'SELECT y.urun_id, y.puan, y.duygu, y.sikayetler FROM yorumlar y WHERE ' . GORUNUR;
-    if ($urunId !== null) $sql .= ' AND y.urun_id = :id';
-    $stmt = $pdo->prepare($sql);
-    if ($urunId !== null) $stmt->bindValue(':id', $urunId, PDO::PARAM_INT);
-    $stmt->execute();
-    $satirlar = (static function () use ($stmt): Generator {
-        while (($satir = $stmt->fetch(PDO::FETCH_ASSOC)) !== false) yield $satir;
-    })();
-    return panelOzetiniHesapla($satirlar, $urunler, $urunId);
+    $karsilastirma = panelKarsilastirmaSecimi($girdi['karsilastir'] ?? null, array_column($urunler, 'id'));
+    $olculer = panelUrunOlculeriniGetir($pdo, $filtre);
+    $sonuc = panelOlculeriniBirlestir($olculer, $urunler, $filtre['urun'] !== '' ? (int) $filtre['urun'] : null);
+    $sonuc['filtre'] = array_intersect_key($filtre, array_flip(DOKU_PANEL_FILTRE_ALANLARI));
+    $sonuc['karsilastirma_secimi'] = $karsilastirma;
+    $sonuc['karsilastirma'] = [];
+    if (count($karsilastirma) >= 2) {
+        $filtre['urun'] = '';
+        $olculer = panelUrunOlculeriniGetir($pdo, $filtre, $karsilastirma);
+        $urunHaritasi = array_column($urunler, null, 'id');
+        foreach ($karsilastirma as $id) {
+            $sonuc['karsilastirma'][] = $urunHaritasi[$id] + ($olculer[$id] ?? panelUrunOlculeri());
+        }
+    }
+    return $sonuc;
+}
+
+function panelKarsilastirmaSecimi(mixed $ham, array $gecerliUrunler): array
+{
+    if (!is_array($ham)) {
+        return [];
+    }
+    $secim = [];
+    foreach ($ham as $deger) {
+        if (!(is_string($deger) || is_int($deger)) || !ctype_digit((string) $deger)) {
+            continue;
+        }
+        $id = (int) $deger;
+        if (in_array($id, $gecerliUrunler, true) && !in_array($id, $secim, true)) {
+            $secim[] = $id;
+            if (count($secim) === 3) {
+                break;
+            }
+        }
+    }
+    return $secim;
 }

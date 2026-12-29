@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+ini_set('display_errors', '0');
+$uygulama = dirname(__DIR__, 3) . '/inegol-v13';
+$sayfa = '@SAYFA@';
+$oturumlar = $uygulama . '/oturumlar/' . ($sayfa === 'yonetim.php' ? 'yonetim' : 'ziyaretci');
+if (!is_file($uygulama . '/' . $sayfa) || !is_file($uygulama . '/baglanti.php')
+    || !is_dir($oturumlar) || !is_writable($oturumlar) || session_save_path($oturumlar) === false) {
+    http_response_code(503);
+    exit('Uygulama şu anda kullanılamıyor.');
+}
+
+session_name('INEGOLV13');
+define('DOKU_YONETIM_OTURUMU', 'INEGOLADMINV13');
+define('DOKU_YONETIM_PAROLA_DOSYASI', $uygulama . '/.yonetim-parola');
+define('DOKU_WEB_DIZINI', __DIR__);
+require $uygulama . '/' . $sayfa;
