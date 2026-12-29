@@ -6,40 +6,42 @@ require_once __DIR__ . '/baglanti.php';
 require_once __DIR__ . '/lib/sayfa_kontrol.php';
 require_once __DIR__ . '/lib/yorum_ekle_servisi.php';
 
-/**
- * Göreli yönlendirme ile ana sayfaya döner (PRG — Post/Redirect/Get).
- */
-function anasayfayaYonlendir(): never
+/** Gönderim sonrasında aynı formun gösterildiği sayfaya dön. */
+function yorumYonlendirmeHedefi(): int
 {
     $id = filter_var($_POST['urun_id'] ?? null, FILTER_VALIDATE_INT);
-    $detay = ($_POST['detay'] ?? '') === '1' && $id >= 1 && $id <= 12;
-    header('Location: '.($detay ? "urun.php?id=$id#yorum-formu" : 'index.php'), true, 303);
+    return ($_POST['detay'] ?? '') === '1' && $id >= 1 && $id <= DOKU_URUN_ADEDI ? $id : 0;
+}
+
+function yorumSonrasiYonlendir(int $urunId): never
+{
+    $hedef = $urunId > 0 ? "urun.php?id=$urunId#yorum-formu" : 'index.php#yorum-bildirimi';
+    header('Location: ' . $hedef, true, 303);
     exit;
 }
 
 oturumBaslat();
+$hedef = yorumYonlendirmeHedefi();
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     flashMesajYaz($_SESSION, 'Yorum göndermek için ana sayfadaki formu kullanın.');
-    anasayfayaYonlendir();
+    yorumSonrasiYonlendir(0);
 }
 
 try {
     $pdo = veritabaniBaglantisiAc();
     $sonuc = yorumGonderiminiIsle($pdo, $_POST, $_SESSION);
     flashMesajYaz($_SESSION, $sonuc['mesaj']);
-    if (!$sonuc['ok'] && ($_POST['detay'] ?? '') === '1') {
-        $_SESSION['yorum_form'] = [];
-        foreach (['isim','puan','yorum'] as $alan) {
-            if (isset($_POST[$alan]) && is_string($_POST[$alan])) $_SESSION['yorum_form'][$alan] = substr($_POST[$alan], 0, 2000);
-        }
-    }
-} catch (RuntimeException $e) {
-    flashMesajYaz($_SESSION, $e->getMessage());
-    if (($_POST['detay'] ?? '') === '1') $_SESSION['yorum_form'] = [];
+    $basarili = $sonuc['ok'];
 } catch (Throwable) {
-    flashMesajYaz($_SESSION, 'Yorum kaydedilirken beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.');
-    if (($_POST['detay'] ?? '') === '1') $_SESSION['yorum_form'] = [];
+    flashMesajYaz($_SESSION, 'Yorum kaydedilemedi. Lütfen tekrar deneyin.');
+    $basarili = false;
 }
 
-anasayfayaYonlendir();
+if ($basarili) {
+    unset($_SESSION['yorum_form']);
+} elseif (csrfTokenDogrula($_SESSION, $_POST['csrf'] ?? null)) {
+    yorumFormTaslaginiKaydet($_SESSION, $hedef, $_POST);
+}
+
+yorumSonrasiYonlendir($hedef);

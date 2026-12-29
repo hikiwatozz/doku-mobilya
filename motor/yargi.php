@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/anlam.php';
 
 /**
  * Yargı içindeki örtük değerlendirmeleri açık dil işaretlerine dönüştürür.
@@ -136,22 +137,36 @@ function dokuYargiDuzenle(string $yorum): string
     return implode('', $cumleler);
 }
 
+function dokuYargiMetniHazirla(string $yorum): string
+{
+    $s = dokuIroniDuzenle(dokuYargiDuzenle(dokuIroniDuzenle(dokuAnalizTrKucukHarf($yorum))));
+    // Ortak yüklemli konu listelerini koruyarak ayrı yüklemleri ayır.
+    $s = preg_replace('~(*UCP)\b(gecikti|uygun|sağlam|rahat|kırık|hızlı|pahalı|geldi)\s+ve\s+(?=(?:ayak|kargo|montaj|kapak|minder|fiyat|destek)\p{L}*)~u', '$1 | ', $s) ?? $s;
+    return $s;
+}
+
+function dokuYargiParcala(string $s): array
+{
+    return preg_split('~(*UCP)[.!?;|,\r\n]+|(?<!günde\s)(?<!haftada\s)(?<!ayda\s)\b(?:ama|fakat|ancak|yalnız|lakin|buna\s+rağmen|yine\s+de|ne\s+var\s+ki)\b~u', $s) ?: [$s];
+}
+
 /**
  * Bağımsız yargıların kategori ve şikâyetlerini ayrı birleştirir.
  * Tek yargıdaki ortak özne korunur. İkili olumsuzlama önceki çözümleyiciye bırakılır.
  */
 function dokuYargiAnalizEt(string $yorum): array
 {
-    $s = dokuYargiDuzenle($yorum);
+    $s = dokuYargiMetniHazirla($yorum);
     if (preg_match('~(*UCP)\bne\b.*\bne\b~u', $s)) {
         return dokuOncekiYorumAnalizEt($s);
     }
-    $parcalar = preg_split('~(*UCP)[.!?;|,\r\n]+|(?<!günde\s)(?<!haftada\s)(?<!ayda\s)\b(?:ama|fakat|ancak|yalnız|lakin|buna\s+rağmen|yine\s+de|ne\s+var\s+ki)\b~u', $s) ?: [$s];
+    $parcalar = dokuYargiParcala($s);
     $sonuc = ['duygu'=>'notr', 'kategoriler'=>[], 'sikayetler'=>[]];
-    $poz = false; $neg = false; $oncekiKonu = [];
+    $poz = false; $neg = false; $oncekiKonu = []; $oncekiParca = '';
     foreach ($parcalar as $parca) {
         if (trim($parca) === '') continue;
-        $r = dokuOncekiYorumAnalizEt(trim($parca));
+        $r = dokuAnlamKaniti(trim($parca), $oncekiParca) ?? dokuOncekiYorumAnalizEt(trim($parca));
+        $oncekiParca = $parca;
         // Talep oluşturulduğunu bildirmek tek başına müşteri hizmetleri değerlendirmesi değildir.
         if ($r['duygu'] === 'notr' && preg_match('~(*UCP)\\b(?:değişim|iade)\\s+taleb\\p{L}*\\s+(?:oluştur|aç|ilett|yap|gönder)\\p{L}*\\b~u', $parca)) {
             $r['kategoriler'] = array_values(array_diff($r['kategoriler'], ['musteri_hizmetleri']));

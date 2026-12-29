@@ -60,6 +60,28 @@ function flashMesajYaz(array &$oturum, string $mesaj): void
     $oturum['mesaj'] = $mesaj;
 }
 
+function yorumFormTaslaginiKaydet(array &$oturum, int $hedef, array $post): void
+{
+    $alanlar = ['urun_id' => 12, 'isim' => DOKU_ISIM_MAX, 'puan' => 4, 'yorum' => DOKU_YORUM_MAX];
+    $veri = [];
+    foreach ($alanlar as $alan => $sinir) {
+        if (isset($post[$alan]) && is_string($post[$alan]) && preg_match('//u', $post[$alan]) === 1) {
+            $veri[$alan] = mb_substr($post[$alan], 0, $sinir, 'UTF-8');
+        }
+    }
+    $oturum['yorum_form'] = ['hedef' => $hedef, 'veri' => $veri];
+}
+
+function yorumFormTaslaginiAl(array &$oturum, int $hedef): ?array
+{
+    $taslak = $oturum['yorum_form'] ?? [];
+    if (($taslak['hedef'] ?? null) !== $hedef) {
+        return null;
+    }
+    unset($oturum['yorum_form']);
+    return $taslak['veri'];
+}
+
 /**
  * @param array<string, mixed> $oturum
  * @return array{
@@ -85,6 +107,7 @@ function anasayfaVmOlustur(PDO $pdo, string $firmaDosyaYolu, array &$oturum): ar
     $yorumlar = sonYorumlariGetir($pdo, DOKU_ANASAYFA_YORUM_LIMIT);
 
     return [
+        'form_verisi' => yorumFormTaslaginiAl($oturum, 0) ?? [],
         'firma' => $firma,
         'urunler' => $urunler,
         'yorumlar' => $yorumlar,
@@ -113,6 +136,16 @@ function yorumlarVmOlustur(PDO $pdo, array $getParametreleri): array
 
     $vm = yorumlariListele($pdo, $getParametreleri, $istenenSayfa, DOKU_LISTE_SAYFA_BOYUTU);
     $vm['urunler'] = urunleriGetir($pdo);
+    $donus = $getParametreleri['analiz'] ?? null;
+    $vm['analiz_donus'] = [];
+    if (is_array($donus) && ($donus['donus'] ?? null) === '1') {
+        $filtreler = array_intersect_key(panelYorumFiltreleri($donus), array_flip(DOKU_PANEL_FILTRE_ALANLARI));
+        $vm['analiz_donus'] = ['donus' => '1'] + array_filter($filtreler, static fn(string $v): bool => $v !== '');
+        $secim = panelKarsilastirmaSecimi($donus['karsilastir'] ?? null, array_column($vm['urunler'], 'id'));
+        if ($secim !== []) {
+            $vm['analiz_donus']['karsilastir'] = $secim;
+        }
+    }
     return $vm;
 }
 
@@ -125,8 +158,7 @@ function yorumlarVmOlustur(PDO $pdo, array $getParametreleri): array
  */
 function analizVmOlustur(PDO $pdo, array $girdi = []): array
 {
-    $id = urunPuanFiltresiNormalizeEt($girdi)['urun'];
-    return panelOzetiniGetir($pdo, $id === '' ? null : (int)$id);
+    return panelOzetiniGetir($pdo, null, $girdi);
 }
 
 /**

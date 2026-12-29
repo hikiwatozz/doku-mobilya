@@ -1,0 +1,237 @@
+[
+  {
+    "id": "7c_yeni_037",
+    "metin": "Montaj dahil diye fiyat verdiler, sonradan ücret istediler. Destek hattına makbuzu atınca numaramı engellemiş gibi, kimse bağlamıyor.",
+    "tahmin": {
+      "duygu": "olumsuz",
+      "kategoriler": [
+        "fiyat",
+        "musteri_hizmetleri"
+      ],
+      "sikayetler": [
+        "fiyat",
+        "musteri_hizmetleri"
+      ]
+    }
+  },
+  {
+    "id": "7c_yeni_071",
+    "metin": "Annem sandalyenin kenarından tutunup kalkardı. Şimdi oturduğu yerden tek hamlede kalkabiliyor, evin tek rahat sandalyesi oldu.",
+    "tahmin": {
+      "duygu": "olumlu",
+      "kategoriler": [
+        "konfor"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "id": "7c_yeni_046",
+    "metin": "İç derinliğini yazılı almak için destek formuna ürün kodunu girdim.",
+    "tahmin": {
+      "duygu": "notr",
+      "kategoriler": [
+        "musteri_hizmetleri"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "id": "7c_yeni_106",
+    "metin": "Raf paketinin adedini öğrenmek için satıcıdan açıklama istedim.",
+    "tahmin": {
+      "duygu": "notr",
+      "kategoriler": [],
+      "sikayetler": []
+    }
+  },
+  {
+    "id": "7c_yeni_099",
+    "metin": "Bacaklarımı uzatabildiğim için aralarda kalkıp yürümek zorunda kalmıyorum. Kutuda alyan çıkmadı, kurmak için akşam komşunun dönmesini bekledim.",
+    "tahmin": {
+      "duygu": "karisik",
+      "kategoriler": [
+        "konfor",
+        "montaj"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "id": "7c_yeni_015",
+    "metin": "orta yerde oturunca belim çukurda kalıyo sağa kaymak zorunda kalıyorum",
+    "tahmin": {
+      "duygu": "olumsuz",
+      "kategoriler": [
+        "konfor"
+      ],
+      "sikayetler": [
+        "konfor"
+      ]
+    }
+  },
+  {
+    "id": "7c_yeni_064",
+    "metin": "Kapalı halde mutfakta tutuyoruz, bayramda salona taşıyacağız.",
+    "tahmin": {
+      "duygu": "notr",
+      "kategoriler": [],
+      "sikayetler": []
+    }
+  },
+  {
+    "id": "7c_yeni_001",
+    "metin": "Ya ben akşam uzandım mı film bitmeden uyuya kalıyorum. Enseme ikinci yastığı koymadığım ilk koltuk bu.",
+    "tahmin": {
+      "duygu": "olumsuz",
+      "kategoriler": [
+        "konfor"
+      ],
+      "sikayetler": [
+        "konfor"
+      ]
+    }
+  },
+  {
+    "id": "7c_yeni_036",
+    "metin": "Müthiş plan: başlığı yanlış adrese indirmişler, ertesi gün gelecek usta da daha parçalar gelmeden montajı tamamlandı işaretlemiş.",
+    "tahmin": {
+      "duygu": "karisik",
+      "kategoriler": [
+        "montaj"
+      ],
+      "sikayetler": [
+        "montaj"
+      ]
+    }
+  },
+  {
+    "id": "7c_yeni_050",
+    "metin": "Fiyat iyi diye aldık. Montajcı hazır rafı kesip uydurmayı teklif etti, kabul etmeyince tekrar gün vermek zorunda kaldılar.",
+    "tahmin": {
+      "duygu": "karisik",
+      "kategoriler": [
+        "fiyat",
+        "montaj"
+      ],
+      "sikayetler": [
+        "montaj"
+      ]
+    }
+  },
+  {
+    "id": "7c_yeni_042",
+    "metin": "Bütün kıyafetler yer bulunca çantayı yatağın üstünde açık tutmayı bıraktım. Sabah ne giyeceğimi daha rahat görüyorum.",
+    "tahmin": {
+      "duygu": "olumlu",
+      "kategoriler": [
+        "konfor"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "id": "7c_yeni_044",
+    "metin": "Kurulum yapanlar ilk rafı altta bırakıp dikmeleri sonradan taktılar.",
+    "tahmin": {
+      "duygu": "notr",
+      "kategoriler": [
+        "montaj"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "id": "7c_yeni_059",
+    "metin": "raylara bayıldım açıkçası, açması çok rahat. yedek kulp sordum üçüncü kez otomatik cevap geldi hâlâ insan yok",
+    "tahmin": {
+      "duygu": "karisik",
+      "kategoriler": [
+        "musteri_hizmetleri"
+      ],
+      "sikayetler": [
+        "musteri_hizmetleri"
+      ]
+    }
+  },
+  {
+    "id": "7c_yeni_029",
+    "metin": "Belime öyle iyi geldi ki mağazadaki diğerlerini düşünmüyorum. Kapıya kadar ücretsiz dendi, fişe taşıma parası eklemişler, o kısmı sinir bozucu.",
+    "tahmin": {
+      "duygu": "karisik",
+      "kategoriler": [
+        "fiyat"
+      ],
+      "sikayetler": [
+        "fiyat"
+      ]
+    }
+  },
+  {
+    "id": "7c_yeni_095",
+    "metin": "Masanın alt demiri tam diz kapağımda. Şu düzende oturunca bacağımı nereye koyacağımı şaşırdım.",
+    "tahmin": {
+      "duygu": "olumlu",
+      "kategoriler": [
+        "konfor"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "id": "7c_yeni_065",
+    "metin": "Tabla kutunun arkasındaydı. Bağlarken iki kanadı masanın altına denk getirdim.",
+    "tahmin": {
+      "duygu": "notr",
+      "kategoriler": [],
+      "sikayetler": []
+    }
+  },
+  {
+    "id": "7c_yeni_107",
+    "metin": "tam kitapları koymuştum arkadaki ince tahta bir klik edip öne geldi. bu ne ya, iki el kalınlığı kitap yüklemedik bile",
+    "tahmin": {
+      "duygu": "olumsuz",
+      "kategoriler": [
+        "kalite"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "id": "7c_yeni_031",
+    "metin": "Resimdeki iki işarete bakınca başlığı doğru yönüyle tek seferde oturttuk. Daha önce kurduğum bazadan kat kat zahmetsizdi.",
+    "tahmin": {
+      "duygu": "olumlu",
+      "kategoriler": [
+        "montaj"
+      ],
+      "sikayetler": []
+    }
+  },
+  {
+    "id": "7c_yeni_020",
+    "metin": "İkinci el ilanından pahalıya gelmedi, sevindim. Yalnız geniş diye uzandım, kol dayama yeri kafama taş gibi geliyor.",
+    "tahmin": {
+      "duygu": "karisik",
+      "kategoriler": [
+        "fiyat",
+        "konfor"
+      ],
+      "sikayetler": [
+        "konfor"
+      ]
+    }
+  },
+  {
+    "id": "7c_yeni_101",
+    "metin": "Çocuk merdiven gibi tırmanmaya çalıştı, raflar oynamamış bile. Duvar aparatını takmıştık, o da sağlam tuttu.",
+    "tahmin": {
+      "duygu": "olumlu",
+      "kategoriler": [
+        "kalite"
+      ],
+      "sikayetler": []
+    }
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "python": "/home/CPANEL_USER/inegol-bert/venv/bin/python",
+  "script": "/home/CPANEL_USER/inegol-bert/inegol-bert-cli/bert_cli.py",
+  "asset_dir": "/home/CPANEL_USER/inegol-bert/inegol-bert-test",
+  "lock_dir": "/home/CPANEL_USER/inegol-bert/ozel/kilitler",
+  "timeout_ms": 5000
+}

@@ -42,3 +42,21 @@ backups/
 *.zip
 *.rar
 *.7z
+
+# Yerel BERT ağırlıkları ve çalışma ortamı
+*.onnx
+.venv/
+.venv-*/
+__pycache__/
+
+# Özel dağıtım ayarları ve çalışma çıktıları
+ayarlar.json
+php-bert-direct.json
+.inegol-yonetim-*
+.yonetim-parola
+.htpasswd
+.htpasswd.*
+analiz-teknik.jsonl
+venv/
+*.joblib
+*.safetensors

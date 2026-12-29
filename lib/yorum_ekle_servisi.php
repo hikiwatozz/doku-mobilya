@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/sabitler.php';
-require_once __DIR__ . '/analiz_dogrula.php';
+require_once __DIR__ . '/bert_analiz.php';
 
 const DOKU_TEKRAR_PENCERE_SN = 60;
 
@@ -205,25 +205,62 @@ function yorumGonderiminiIsle(
         ];
     }
 
-    // Analiz motorunu çalıştır ve çıktıyı sözleşmeye göre doğrula.
-    $motor = $analizFn ?? analizMotorunuYukle();
-    $analiz = analizSonucunuDogrula($motor($veri['yorum']), 'Yeni yorum analizi');
+    // Çıkarım, veritabanı işlemi başlamadan tamamlanır.
+    if ($analizFn === null) {
+        ['sonuc' => $analiz, 'kayit' => $kayit] = yorumIcinIzliAnalizEt($veri['yorum']);
+    } else {
+        $baslangic = hrtime(true);
+        $analiz = analizSonucunuDogrula($analizFn($veri['yorum']), 'Yeni yorum analizi');
+        $kayit = analizMotorKaydi('unknown', null, $baslangic);
+    }
 
-    $ekleStmt = $pdo->prepare(
-        'INSERT INTO yorumlar (urun_id, isim, yorum, puan, duygu, kategoriler, sikayetler)
-         VALUES (:urun_id, :isim, :yorum, :puan, :duygu, :kategoriler, :sikayetler)'
-    );
-    $ekleStmt->execute([
-        ':urun_id' => $veri['urun_id'],
-        ':isim' => $veri['isim'],
-        ':yorum' => $veri['yorum'],
-        ':puan' => $veri['puan'],
-        ':duygu' => $analiz['duygu'],
-        ':kategoriler' => json_encode($analiz['kategoriler'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
-        ':sikayetler' => json_encode($analiz['sikayetler'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
-    ]);
+    $kendiIslemi = !$pdo->inTransaction();
+    if ($kendiIslemi) {
+        $pdo->beginTransaction();
+    } else {
+        $pdo->exec('SAVEPOINT doku_yorum_analizi');
+    }
+    try {
+        $ekleStmt = $pdo->prepare(
+            'INSERT INTO yorumlar (urun_id, isim, yorum, puan, duygu, kategoriler, sikayetler)
+             VALUES (:urun_id, :isim, :yorum, :puan, :duygu, :kategoriler, :sikayetler)'
+        );
+        $ekleStmt->execute([
+            ':urun_id' => $veri['urun_id'],
+            ':isim' => $veri['isim'],
+            ':yorum' => $veri['yorum'],
+            ':puan' => $veri['puan'],
+            ':duygu' => $analiz['duygu'],
+            ':kategoriler' => json_encode($analiz['kategoriler'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+            ':sikayetler' => json_encode($analiz['sikayetler'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+        ]);
 
-    $yeniId = (int) $pdo->lastInsertId();
+        $yeniId = (int) $pdo->lastInsertId();
+        if ($yeniId < 1) {
+            throw new RuntimeException('Yeni yorum kimliği alınamadı.');
+        }
+        $pdo->prepare('INSERT INTO yorum_analiz_kayitlari
+            (yorum_id,motor,model_surumu,sure_ms,analiz_tarihi,fallback,hata_kodu,otomatik_sonuc)
+            VALUES (?,?,?,?,UTC_TIMESTAMP(6),?,?,?)')->execute([
+                $yeniId, $kayit['motor'], $kayit['model_surumu'], $kayit['sure_ms'], (int) $kayit['fallback'],
+                $kayit['hata_kodu'], json_encode($analiz, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+            ]);
+        if ($kendiIslemi) {
+            $pdo->commit();
+        } else {
+            $pdo->exec('RELEASE SAVEPOINT doku_yorum_analizi');
+        }
+    } catch (Throwable $hata) {
+        if ($pdo->inTransaction()) {
+            if ($kendiIslemi) {
+                $pdo->rollBack();
+            } else {
+                $pdo->exec('ROLLBACK TO SAVEPOINT doku_yorum_analizi');
+                $pdo->exec('RELEASE SAVEPOINT doku_yorum_analizi');
+            }
+        }
+        throw $hata;
+    }
     tekrarImzasiKaydet($oturum, $imza, $zaman, $tekrarPencereSn);
 
     return [

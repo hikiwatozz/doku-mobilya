@@ -2,14 +2,14 @@
 $markaAdi = $vm['firma']['ad'] ?? '';
 $sayfaBasligi = match ($aktifSayfa) {
     'yorumlar.php' => 'Yorumlar | ' . $markaAdi,
-    'analiz.php' => 'Analiz | ' . $markaAdi,
+    'analiz.php' => (!empty($vm['yazdirma']) ? 'Müşteri Yorumları Analiz Raporu | ' : 'Analiz | ') . $markaAdi,
     'urun.php' => $vm['urun']['ad'].' | '.$markaAdi,
     'yonetim.php' => 'Test yorumları | '.$markaAdi,
     default => $markaAdi,
 };
 ?>
 <!doctype html>
-<html lang="tr">
+<html lang="tr"<?= !empty($vm['yazdirma']) ? ' class="report-view"' : '' ?>>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
